@@ -1,0 +1,26 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "paths": {
+            "@core/*": [
+                "../core/*"
+            ],
+            "@ui/*": [
+                "./*"
+            ],
+            "@v3/*": [
+                "./features/mediaStudioV3/*"
+            ]
+        }
+    },
+    "include": [
+        "**/*.js",
+        "**/*.jsx",
+        "**/*.ts",
+        "**/*.tsx"
+    ],
+    "exclude": [
+        "node_modules",
+        "features/mediaStudioV3/**/__tests__/**"
+    ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Quyền tối thiểu cho cửa sổ Creator Studio chính.",
+  "windows": ["main", "viewer"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-minimize",
+    "core:window:allow-set-size",
+    "core:window:allow-start-dragging",
+    "core:window:allow-toggle-maximize",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "fs:allow-mkdir",
+    "fs:allow-stat",
+    "fs:allow-write-file",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        { "path": "$DATA/creator-studio/projects/*/.runtime/media-analysis" },
+        { "path": "$DATA/creator-studio/projects/*/.runtime/media-analysis/**/*" },
+        { "path": "$DATA/creator-studio/projects/*/.runtime/temporal-analysis" },
+        { "path": "$DATA/creator-studio/projects/*/.runtime/temporal-analysis/**/*" }
+      ]
+    },
+    "opener:allow-reveal-item-in-dir",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [{ "url": "ms-settings:defaultapps" }]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+apps/creator-studio/src-tauri/target/
+apps/creator-studio/src-tauri/gen/
+
+# Generated FFmpeg sidecar and license copy
+apps/creator-studio/src-tauri/binaries/ffmpeg-*
+apps/creator-studio/src-tauri/binaries/FFMPEG_LICENSE.txt
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.local
+*.log
+pnpm-debug.log*
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.suo
+*.sw?

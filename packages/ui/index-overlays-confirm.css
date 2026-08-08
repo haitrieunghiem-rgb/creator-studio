@@ -1,0 +1,178 @@
+/* =========================================================
+   CONFIRM MODAL — DOM-injection, in-app replacement của window.confirm
+   ========================================================= */
+.kb-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  padding: 20px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: kb-confirm-fade var(--kg-dur-fast) var(--kg-ease-out);
+}
+
+.kb-confirm-card {
+  box-sizing: border-box;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  background: var(--kb-surface-overlay, var(--kb-surface, #fff));
+  color: var(--kb-text, #111);
+  border: 1px solid var(--kb-border-strong, var(--kb-border, #e5e7eb));
+  border-radius: var(--kg-radius-modal, 6px);
+  padding: 20px;
+  width: min(100%, 420px);
+  box-shadow: var(--kb-shadow-panel, var(--kg-elev-3));
+  animation: kb-confirm-pop var(--kg-dur-fast) var(--kg-ease-out);
+}
+
+.kb-confirm-title {
+  margin-bottom: 8px;
+  color: var(--kb-text-strong, var(--kb-text));
+  font-size: var(--kg-font-size-md);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.kb-confirm-message {
+  margin-bottom: 18px;
+  color: var(--kb-text-muted, var(--kb-text));
+  font-size: var(--kg-font-size-sm);
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.kb-confirm-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  padding: 8px 10px;
+  font-size: var(--kg-font-size-sm);
+  color: var(--kb-text);
+  background: var(--kb-surface-alt, var(--kb-surface));
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kg-radius-button, 6px);
+  outline: none;
+  transition: border-color var(--kg-dur-fast) var(--kg-ease-out), box-shadow var(--kg-dur-fast) var(--kg-ease-out);
+}
+
+.kb-confirm-input:focus-visible {
+  border-color: var(--kb-accent-solid, var(--kb-accent));
+  box-shadow: 0 0 0 3px var(--kb-accent-soft, rgba(94, 122, 106, 0.18));
+}
+
+.kb-confirm-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 14px;
+  font-size: var(--kg-font-size-xs);
+  font-weight: 400;
+  color: var(--kb-text-muted, #6b7280);
+  cursor: pointer;
+  user-select: none;
+}
+
+.kb-confirm-checkbox input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--confirm-accent, var(--kb-accent-solid, #5e7a6a));
+  cursor: pointer;
+}
+
+.kb-confirm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.kb-confirm-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--kg-radius-button, 6px);
+  font-size: var(--kg-font-size-sm);
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--kg-dur-fast) var(--kg-ease-out),
+    border-color var(--kg-dur-fast) var(--kg-ease-out),
+    color var(--kg-dur-fast) var(--kg-ease-out),
+    transform var(--kg-dur-instant) var(--kg-ease-out);
+}
+
+.kb-confirm-btn:focus-visible {
+  outline: 2px solid var(--confirm-accent, var(--kb-accent-solid, var(--kb-accent)));
+  outline-offset: 2px;
+}
+
+.kb-confirm-btn:active {
+  transform: scale(0.97);
+}
+
+.kb-confirm-btn-cancel {
+  background: var(--kb-surface-alt, transparent);
+  color: var(--kb-text, #111);
+  border-color: var(--kb-border, #e5e7eb);
+}
+
+.kb-confirm-btn-cancel:hover {
+  background: var(--kb-overlay-hard, rgba(0, 0, 0, 0.08));
+  border-color: var(--kb-border-strong, var(--kb-border));
+}
+
+.kb-confirm-btn-confirm {
+  background: var(--confirm-accent, var(--kb-accent-solid, #5e7a6a));
+  color: var(--confirm-accent-fg, var(--kb-accent-solid-fg, #fff));
+}
+
+.kb-confirm-btn-confirm:hover {
+  filter: brightness(1.08);
+}
+
+.kb-confirm-btn-danger {
+  border-color: color-mix(in srgb, var(--kb-danger, var(--kg-color-danger)) 42%, transparent);
+  background: var(--kb-danger-soft, rgba(220, 76, 70, 0.12));
+  color: var(--kb-danger, var(--kg-color-danger));
+}
+
+.kb-confirm-btn-danger:hover {
+  background: color-mix(in srgb, var(--kb-danger, var(--kg-color-danger)) 20%, transparent);
+  filter: none;
+}
+
+@keyframes kb-confirm-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes kb-confirm-pop {
+  from { opacity: 0; transform: scale(0.98) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-confirm-overlay,
+  .kb-confirm-card {
+    animation: none;
+  }
+
+  .kb-confirm-btn {
+    transition: none;
+  }
+}
+
+/* Shiki code block — reset background của <pre> để theo container ngoài. */
+.kb-code-block pre {
+  background: transparent !important;
+  margin: 0;
+  font-size: var(--kg-font-size-xs);
+  line-height: 1.55;
+  font-family: var(--font-mono);
+}
+.kb-code-block code {
+  font-family: inherit;
+}

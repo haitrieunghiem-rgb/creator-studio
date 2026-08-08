@@ -1,0 +1,94 @@
+﻿/* Voice Agent panel — studio-v1.jsx */
+.media-studio-v3-root .studio-voice-agent-header {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.media-studio-v3-root .studio-voice-agent-instruction {
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.media-studio-v3-root .studio-voice-ab-row {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.media-studio-v3-root .studio-voice-ab-toggle {
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  padding: 2px;
+  transition: background-color 200ms ease;
+}
+
+.media-studio-v3-root .studio-voice-ab-toggle-knob {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: block;
+  transition: transform 200ms ease;
+}
+
+.media-studio-v3-root .studio-voice-compare-list {
+  padding: 6px 10px 8px;
+}
+
+.media-studio-v3-root .studio-voice-compare-card {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  text-align: left;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.media-studio-v3-root .studio-voice-compare-card--selected {
+  background: var(--primary-muted);
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+}
+
+.media-studio-v3-root .studio-voice-compare-card--idle {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+.media-studio-v3-root .studio-voice-compare-card--idle:hover {
+  background: var(--accent);
+}
+
+.media-studio-v3-root .studio-voice-footer {
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+.media-studio-v3-root .studio-voice-save-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 160ms ease;
+}
+
+
+/* Voice Agent waveform pulse — port từ studio-common.jsx (Anthropic design ref V1). */
+@keyframes voice-wf-pulse {
+  0%, 100% { transform: scaleY(0.6); }
+  50%      { transform: scaleY(1); }
+}

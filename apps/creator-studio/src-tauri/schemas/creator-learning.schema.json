@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lessons"],
+  "properties": {
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "reason", "scope", "kind"],
+        "properties": {
+          "rule": { "type": "string" },
+          "reason": { "type": "string" },
+          "scope": { "type": "string" },
+          "kind": { "type": "string", "enum": ["editorial", "version-fact"] }
+        }
+      }
+    }
+  }
+}

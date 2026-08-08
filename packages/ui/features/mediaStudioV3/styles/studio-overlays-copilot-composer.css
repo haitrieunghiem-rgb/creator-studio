@@ -1,0 +1,481 @@
+﻿/* Copilot footer + composer — một lớp phẳng, không khung lồng khung */
+.media-studio-v3-root .studio-copilot-footer {
+  position: relative;
+  z-index: 40;
+  flex-shrink: 0;
+  padding: 4px 8px 6px;
+  background: var(--card);
+  border-top: none;
+  pointer-events: auto;
+}
+
+.media-studio-v3-root .studio-copilot-composer,
+.media-studio-v3-root .studio-voice-composer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.media-studio-v3-root .studio-copilot-composer--multiline {
+  align-items: flex-end;
+  min-height: 34px;
+  height: auto;
+  padding: 0;
+}
+
+.media-studio-v3-root .studio-copilot-composer-btn,
+.media-studio-v3-root .studio-copilot-composer-send {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 80ms ease;
+}
+
+.media-studio-v3-root .studio-copilot-composer-btn:hover {
+  background: color-mix(in srgb, var(--primary) 10%, var(--secondary));
+  color: var(--foreground);
+}
+
+.media-studio-v3-root .studio-copilot-composer-btn:active,
+.media-studio-v3-root .studio-copilot-composer-send:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.media-studio-v3-root .studio-copilot-composer-send:not(:disabled) {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.media-studio-v3-root .studio-copilot-composer-send:not(:disabled):hover {
+  color: var(--primary-foreground);
+  background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+}
+
+.media-studio-v3-root .studio-copilot-composer-send:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.media-studio-v3-root .studio-copilot-composer-input {
+  min-width: 0;
+  flex: 1;
+  height: 24px;
+  border: none;
+  background: transparent;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--foreground);
+  outline: none;
+  box-shadow: none;
+}
+
+.media-studio-v3-root .studio-copilot-composer-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-copilot-composer-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Copilot thread — Claude-style: assistant plain, user bubble */
+.media-studio-v3-root .studio-copilot-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.media-studio-v3-root .studio-copilot-turn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.media-studio-v3-root .studio-copilot-turn--user {
+  align-items: flex-end;
+}
+
+.media-studio-v3-root .studio-copilot-turn__role {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.media-studio-v3-root .studio-copilot-assistant-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--foreground);
+  letter-spacing: 0.01em;
+}
+
+.media-studio-v3-root .studio-copilot-user-bubble {
+  display: inline-block;
+  padding: 9px 13px;
+  border-radius: 14px 14px 4px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: color-mix(in srgb, var(--primary) 22%, var(--secondary));
+  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.media-studio-v3-root .studio-copilot-empty {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+.media-studio-v3-root .studio-copilot-empty__mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--secondary);
+}
+
+.media-studio-v3-root .studio-copilot-empty__mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.media-studio-v3-root .studio-copilot-empty__copy {
+  display: grid;
+  gap: 7px;
+}
+
+.media-studio-v3-root .studio-copilot-empty__copy > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.media-studio-v3-root .studio-copilot-empty__copy > span svg {
+  width: 12px;
+  height: 12px;
+}
+
+.media-studio-v3-root .studio-copilot-empty__copy h2,
+.media-studio-v3-root .studio-copilot-empty__copy p,
+.media-studio-v3-root .studio-copilot-empty__hint {
+  margin: 0;
+}
+
+.media-studio-v3-root .studio-copilot-empty__copy h2 {
+  color: var(--foreground);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.media-studio-v3-root .studio-copilot-empty__copy p,
+.media-studio-v3-root .studio-copilot-empty__hint {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.media-studio-v3-root .studio-copilot-empty__suggestions {
+  display: grid;
+  border-top: 1px solid var(--border);
+}
+
+.media-studio-v3-root .studio-copilot-empty__suggestions button {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  background: transparent;
+  text-align: left;
+}
+
+.media-studio-v3-root .studio-copilot-empty__suggestions button:hover {
+  color: var(--primary);
+}
+
+.media-studio-v3-root .studio-copilot-empty__suggestions small {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.media-studio-v3-root .studio-copilot-empty__hint kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--foreground);
+  background: var(--secondary);
+  font: inherit;
+}
+
+/* Choice rows inside assistant turns — no nested card frames */
+.media-studio-v3-root .studio-copilot-choice {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 2px;
+  text-align: left;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.media-studio-v3-root .studio-copilot-choice .studio-copilot-choice-arrow {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.media-studio-v3-root .studio-copilot-choice:hover .studio-copilot-choice-arrow {
+  opacity: 1;
+}
+
+.media-studio-v3-root .studio-copilot-choice:hover {
+  background: color-mix(in srgb, var(--secondary) 55%, transparent);
+}
+
+.media-studio-v3-root .studio-copilot-choice--primary:hover {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.media-studio-v3-root .studio-copilot-choice--ghost {
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-copilot-choice--ghost:hover {
+  color: var(--foreground);
+}
+
+/* Slash gợi ý — flat list phía trên composer (không khung bọc) */
+.media-studio-v3-root .studio-copilot-slash-anchor {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+
+.media-studio-v3-root .studio-copilot-slash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.media-studio-v3-root .studio-copilot-slash-footer {
+  margin-top: 4px;
+  padding: 0 4px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+
+/* Composer Claude/Codex — một shell bo tròn, nút icon không khung */
+.media-studio-v3-root .studio-copilot-composer-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.media-studio-v3-root .studio-copilot-composer-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, var(--primary) 15%);
+  background: color-mix(in srgb, var(--secondary) 72%, var(--card) 28%);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+.media-studio-v3-root .studio-copilot-composer-field {
+  min-width: 0;
+  flex: 1;
+  width: auto;
+  min-height: 38px;
+  max-height: 72px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--foreground);
+  outline: none;
+  resize: none;
+  box-shadow: none;
+}
+
+.media-studio-v3-root .studio-copilot-composer-field::placeholder {
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-copilot-composer-toolbar {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.media-studio-v3-root .studio-copilot-composer-tools {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.media-studio-v3-root .studio-copilot-composer-hint {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-studio-v3-root .studio-copilot-composer-action {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.media-studio-v3-root .studio-copilot-composer-action--active {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.media-studio-v3-root .studio-copilot-folder-inline {
+  display: inline-flex;
+  max-width: 104px;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 28px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.media-studio-v3-root .studio-copilot-composer-action:hover:not(:disabled) {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.media-studio-v3-root .studio-copilot-composer-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.media-studio-v3-root .studio-copilot-folder-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 12%, var(--secondary));
+}
+
+.media-studio-v3-root .studio-copilot-folder-chip-clear {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.media-studio-v3-root .studio-copilot-folder-chip-clear:hover {
+  color: var(--foreground);
+}
+
+.media-studio-v3-root .studio-copilot-composer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-copilot-slash-item {
+  display: block;
+  width: 100%;
+  padding: 5px 4px;
+  text-align: left;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  transition: color 120ms ease;
+}
+
+.media-studio-v3-root .studio-copilot-slash-item:hover .studio-copilot-slash-cmd,
+.media-studio-v3-root .studio-copilot-slash-item--active .studio-copilot-slash-cmd {
+  color: var(--studio-accent);
+}
+
+.media-studio-v3-root .studio-copilot-slash-cmd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}

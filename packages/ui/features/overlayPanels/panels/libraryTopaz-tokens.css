@@ -1,0 +1,109 @@
+/* ============================================================
+   Library Topaz — design tokens + styles, SCOPED dưới .creator-library
+   Gốc từ bundle Claude Design; từ 12/06/2026 bảo trì TAY theo DESIGN_V2
+   (type scale §4, màu ở libraryTopaz-themes.css).
+   ============================================================ */
+/* ============================================================
+   TOPAZ BROWSER — Design Tokens
+   Foundation: color, type, spacing, radius, shadow, motion
+   Birthdate-tuned palette: Topaz amber (Nov birthstone)
+   + Sagittarius violet. Light = warm white. Dark = true OLED black.
+   ============================================================ */
+
+/* ---- Fonts (Google Fonts — swap for local in production) ---- */
+
+.creator-library {
+  --lib-side-w: 232px;
+  --lib-insp-w: 296px;
+  /* ---------- Type families ---------- */
+  --font-display: var(--kg-desktop-font-sans, "Nunito", system-ui, sans-serif);
+  --font-sans: var(--kg-desktop-font-sans, "Nunito", system-ui, sans-serif);
+  --font-mono: var(--kg-desktop-font-mono, ui-monospace, "Cascadia Code", monospace);
+
+  /* ---------- Type scale — đồng bộ DESIGN_V2 §4 (co nhỏ 11/06) ---------- */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 40px;
+  --text-5xl: 52px;
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.011em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.08em;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-12: 80px;
+  --space-13: 96px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-full: 999px;
+
+  /* ---------- Brand palette (theme-independent) ---------- */
+  /* Topaz amber — November birthstone, the primary spark */
+  --topaz-50:  #FDF6EA;
+  --topaz-100: #FBE9CB;
+  --topaz-200: #F6D293;
+  --topaz-300: #F0B85B;
+  --topaz-400: #EAA02F;
+  --topaz-500: #E08A12;   /* core amber */
+  --topaz-600: #C0700C;
+  --topaz-700: #98570F;
+  --topaz-800: #6F4111;
+  --topaz-900: #4A2D0F;
+
+  /* Sagittarius violet — the archer's deep dusk */
+  --violet-50:  #F1EEFE;
+  --violet-100: #E3DCFD;
+  --violet-200: #C9BCFB;
+  --violet-300: #AC97F8;
+  --violet-400: #9079F2;
+  --violet-500: #7A5AF8;   /* core violet */
+  --violet-600: #6541E0;
+  --violet-700: #5230BC;
+  --violet-800: #3F2693;
+  --violet-900: #2C1C66;
+
+  /* Status hues */
+  --green-500: #1E9E6A;
+  --green-400: #2DBE85;
+  --red-500:   #DC4C46;
+  --red-400:   #F0635D;
+  --blue-500:  #2E80E8;
+}

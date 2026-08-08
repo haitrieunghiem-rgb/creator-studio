@@ -1,0 +1,119 @@
+﻿.media-studio-v3-root .studio-editor-workspace {
+  background: var(--background);
+  padding: 0;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* studio-v1.jsx — grid 1fr | 380px; rail plugin 60px nằm ngoài EditorRoot (StudioShell). */
+.media-studio-v3-root .studio-editor-workspace--v1-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    var(--studio-sidebar-width, 380px);
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 0;
+}
+
+.media-studio-v3-root .studio-editor-center {
+  min-width: 0;
+  min-height: 0;
+}
+
+.media-studio-v3-root .studio-editor-sidebar {
+  width: var(--studio-sidebar-width, 380px);
+  max-width: var(--studio-sidebar-width, 380px);
+  border-left: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 92%, var(--primary) 8%) 0%,
+    var(--card) 48px,
+    var(--background) 100%
+  );
+  box-shadow: -8px 0 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+.media-studio-v3-root .studio-timeline-dock {
+  flex: 0 0 var(--studio-timeline-height, 280px);
+  height: var(--studio-timeline-height, 280px);
+  max-height: var(--studio-timeline-height, 280px);
+  background: var(--studio-canvas-well, var(--secondary));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 -4px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* Auto-edit ResizablePanel — chiều cao do kéo panel */
+.media-studio-v3-root [data-panel] > .studio-timeline-dock {
+  flex: 1 1 auto;
+  height: 100%;
+  max-height: none;
+}
+
+/* Track trống — không viền dashed trắng */
+.media-studio-v3-root .studio-timeline-track-empty {
+  background: color-mix(in srgb, var(--secondary) 55%, var(--studio-canvas-well, var(--background)) 45%);
+}
+
+.media-studio-v3-root .studio-editor-workspace > [data-panel-group] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.media-studio-v3-root .studio-editor-col-preview > .panel,
+.media-studio-v3-root .studio-editor-col-preview > .studio-docked-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Đường chia panel resize (nếu có) — cùng token viền, không kẻ trắng dày. */
+.media-studio-v3-root {
+  --studio-split-line: var(--border);
+}
+
+.media-studio-v3-root[data-theme="dark"],
+html:has(.media-studio-v3-root)[data-theme="dark"] .media-studio-v3-root {
+  --studio-split-line: var(--border);
+}
+
+.media-studio-v3-root .studio-editor-workspace [data-panel-group] {
+  gap: 0;
+}
+
+.media-studio-v3-root .studio-sidebar-resize-handle,
+.media-studio-v3-root .studio-timeline-resize-handle {
+  background: var(--studio-split-line);
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.media-studio-v3-root .studio-sidebar-resize-handle:hover,
+.media-studio-v3-root .studio-sidebar-resize-handle:focus-visible {
+  background: var(--studio-split-line);
+}
+
+/* Thanh dọc: preview+timeline | chat */
+.media-studio-v3-root .studio-sidebar-resize-handle {
+  width: 1px;
+  min-width: 1px;
+  height: 100%;
+  cursor: col-resize;
+}
+
+/* Thanh ngang: preview | timeline — vùng bấm rộng hơn viền 1px */
+.media-studio-v3-root .studio-timeline-resize-handle {
+  width: 100%;
+  min-height: 10px;
+  height: 10px;
+  cursor: row-resize;
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.media-studio-v3-root .studio-timeline-resize-handle:hover,
+.media-studio-v3-root .studio-timeline-resize-handle:focus-visible {
+  background: color-mix(in srgb, var(--studio-accent, var(--kb-bamboo)) 35%, var(--border));
+}

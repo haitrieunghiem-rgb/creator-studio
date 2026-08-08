@@ -1,0 +1,258 @@
+/* Radix portals — opaque, token Creator (--kb-*), khớp browser chrome panels.
+   Radix v2+ menu: [data-radix-menu-content]; hook chính .studio-overlay-popover. */
+
+/* Panel enter — spring giống browserToolbarMotion kg-panelIn */
+@keyframes studio-panelIn {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.media-studio-v3-root) .studio-kg-panel-enter {
+    animation: studio-panelIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: top right;
+  }
+}
+
+/* Overlay popover / dropdown / select — nền đặc, không glass */
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-overlay-popover,
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-radix-menu-content],
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-radix-select-content],
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-slot="popover-content"],
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-slot="dropdown-menu-content"],
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-slot="select-content"],
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-select-content {
+  background-color: var(--popover, var(--kb-surface-overlay, #18181b)) !important;
+  color: var(--popover-foreground, var(--kb-text, #f4f4f5)) !important;
+  border: 1px solid var(--border, var(--kb-border, #2a2a30)) !important;
+  border-radius: 6px;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--kg-panel-shadow, var(--kb-shadow-panel, 0 14px 36px -8px rgba(0, 0, 0, 0.55))) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-select-content [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-select-content [data-state="checked"],
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-overlay-popover [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-radix-menu-content] [data-highlighted] {
+  background-color: var(--popover-hover, var(--kb-surface-modal, #1f1f23)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-select-content [data-radix-select-viewport] {
+  background-color: var(--popover, var(--kb-surface-overlay, #18181b)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-overlay-popover,
+html:has(.media-studio-v3-root)[data-theme="light"] [data-radix-menu-content],
+html:has(.media-studio-v3-root)[data-theme="light"] [data-radix-select-content],
+html:has(.media-studio-v3-root)[data-theme="light"] [data-slot="popover-content"],
+html:has(.media-studio-v3-root)[data-theme="light"] [data-slot="dropdown-menu-content"],
+html:has(.media-studio-v3-root)[data-theme="light"] [data-slot="select-content"],
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-select-content {
+  background-color: var(--popover, var(--kb-surface-alt, #f5f5f7)) !important;
+  color: var(--popover-foreground, var(--kb-text, #000000)) !important;
+  border: 1px solid var(--border, var(--kb-border, #e5e7eb)) !important;
+  border-radius: 6px;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--kg-panel-shadow, var(--kb-shadow-panel, 0 12px 32px -8px rgba(0, 0, 0, 0.18))) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-select-content [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-overlay-popover [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="light"] [data-radix-menu-content] [data-highlighted] {
+  background-color: var(--popover-hover, var(--kb-surface-alt, #f5f5f7)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-select-content [data-radix-select-viewport] {
+  background-color: var(--popover, #ffffff) !important;
+}
+
+/* Solid interaction — không alpha wash */
+.media-studio-v3-root [data-highlighted],
+html:has(.media-studio-v3-root) [data-highlighted] {
+  background-color: var(--popover-hover) !important;
+}
+
+/* Export popover — elevation Creator, không đen tuyền #000 */
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-export-popover {
+  background-color: var(--popover, var(--kb-surface-overlay, #18181b)) !important;
+  border: 1px solid var(--border, var(--kb-border, #2a2a30)) !important;
+  border-radius: 6px;
+  padding: 0 !important;
+  box-shadow: var(--kg-panel-shadow, var(--kb-shadow-panel, 0 14px 36px -8px rgba(0, 0, 0, 0.55))) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-export-popover {
+  background-color: var(--popover, var(--kb-surface-alt, #f5f5f7)) !important;
+  border: 1px solid var(--border, var(--kb-border, #e5e7eb)) !important;
+  border-radius: 6px;
+  padding: 0 !important;
+  box-shadow: var(--kg-panel-shadow, var(--kb-shadow-panel, 0 12px 32px -8px rgba(0, 0, 0, 0.18))) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-export-popover-header {
+  background-color: var(--card, var(--kb-surface-raised, #111113)) !important;
+  border-bottom: 1px solid var(--border, var(--kb-border, #2a2a30)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-export-popover-header {
+  background-color: var(--card, #ffffff) !important;
+  border-bottom: 1px solid var(--border, var(--kb-border, #e5e7eb)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-export-popover-body {
+  background-color: var(--popover, var(--kb-surface-overlay, #18181b)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-export-popover-body {
+  background-color: var(--popover, var(--kb-surface-alt, #f5f5f7)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-export-popover-body .border-b {
+  border-color: var(--border, var(--kb-border, #2a2a30)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-export-popover-body .border-b {
+  border-color: var(--border, var(--kb-border, #e5e7eb)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-export-popover-footer {
+  background-color: var(--card, var(--kb-surface-raised, #111113)) !important;
+  border-top: 1px solid var(--border, var(--kb-border, #2a2a30)) !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-export-popover-footer {
+  background-color: var(--card, #ffffff) !important;
+  border-top: 1px solid var(--border, var(--kb-border, #e5e7eb)) !important;
+}
+
+/* Section accordion trong export — hierarchy rõ hơn */
+html:has(.media-studio-v3-root) .studio-export-popover .studio-export-section-header {
+  min-height: 2.75rem;
+}
+
+html:has(.media-studio-v3-root) .studio-export-popover .studio-export-section-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Option rows — pill Creator, không radio OpenCut */
+html:has(.media-studio-v3-root) .studio-export-option-list {
+  padding: 0 2px;
+}
+
+html:has(.media-studio-v3-root) .studio-export-option {
+  min-height: 2.5rem;
+  border-radius: 6px;
+}
+
+html:has(.media-studio-v3-root) .studio-export-option--selected {
+  box-shadow: inset 3px 0 0 var(--primary, var(--kb-accent-solid, #2d8ceb));
+}
+
+html:has(.media-studio-v3-root) .studio-export-popover .border-b {
+  border-color: var(--border, var(--kb-border)) !important;
+}
+
+html:has(.media-studio-v3-root) .studio-export-popover .studio-export-section-header {
+  border-bottom: none;
+}
+
+/* CTA xuất — brand primary */
+html:has(.media-studio-v3-root) .studio-export-popover .studio-export-cta {
+  background-color: var(--primary, var(--kb-accent-solid, var(--kb-bamboo))) !important;
+  color: var(--primary-foreground, var(--kb-bamboo-fg, #0e0e0e)) !important;
+  font-weight: 600;
+}
+
+html:has(.media-studio-v3-root) .studio-export-popover .studio-export-cta:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* Titlebar trigger Xuất */
+html:has(.media-studio-v3-root) .studio-export-titlebar-btn {
+  background-color: var(--primary, var(--kb-accent-solid, var(--kb-bamboo))) !important;
+  color: var(--primary-foreground, var(--kb-bamboo-fg, #0e0e0e)) !important;
+  border: none;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+html:has(.media-studio-v3-root) .studio-select-content [data-radix-select-viewport] {
+  background-color: var(--popover) !important;
+}
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-select-content [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-overlay-popover [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-radix-menu-content] [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-select-content [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-overlay-popover [data-highlighted],
+html:has(.media-studio-v3-root)[data-theme="light"] [data-radix-menu-content] [data-highlighted],
+html:has(.media-studio-v3-root) [data-highlighted],
+html:has(.media-studio-v3-root) .studio-select-content [data-highlighted],
+html:has(.media-studio-v3-root) [data-radix-menu-content] [data-highlighted] {
+  background-color: var(--popover-hover) !important;
+  color: var(--popover-foreground) !important;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+html:has(.media-studio-v3-root) [data-highlighted] svg,
+html:has(.media-studio-v3-root) .studio-select-content [data-highlighted] svg {
+  color: currentColor !important;
+}
+
+.studio-export-popover {
+  max-height: min(660px, calc(100vh - 48px));
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.studio-export-popover-header,
+.studio-export-popover-footer {
+  flex: none;
+}
+
+.studio-export-popover-body {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.studio-export-popover-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+/* Nút Xuất titlebar dùng icon-only; CTA đầy đủ nằm trong popover. */
+html:has(.media-studio-v3-root) .studio-export-titlebar-btn {
+  background-color: transparent !important;
+  color: var(--foreground) !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+/* CTA Xuất video — đơn sắc thường, màu nhấn khi hover. */
+html:has(.media-studio-v3-root) .studio-export-popover .studio-export-cta {
+  background-color: var(--foreground) !important;
+  color: var(--background) !important;
+}
+html:has(.media-studio-v3-root) .studio-export-popover .studio-export-cta:hover:not(:disabled) {
+  background-color: var(--studio-accent) !important;
+  color: var(--primary-foreground, #0e0e0e) !important;
+  opacity: 1 !important;
+}
+/* Icon Xuất titlebar đổi accent khi hover */
+html:has(.media-studio-v3-root) .studio-export-titlebar-btn:hover:not(:disabled) svg {
+  color: var(--studio-accent) !important;
+}
+html:has(.media-studio-v3-root) .studio-export-titlebar-btn:hover:not(:disabled) {
+  background-color: var(--studio-accent-soft) !important;
+  opacity: 0.9;
+}

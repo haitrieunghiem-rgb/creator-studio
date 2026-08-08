@@ -1,0 +1,97 @@
+/* =========================================================
+   MICRO-INTERACTION UTILITIES — desktop smoothness
+   ========================================================= */
+
+/* Force GPU compositing cho transform/opacity animations */
+@utility kb-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Base interactive: chỉ transition những gì cần, nhanh & mượt */
+@utility kb-interactive {
+  transition-property: transform, background-color, color, box-shadow, border-color, opacity;
+  transition-duration: var(--kg-dur-fast);
+  transition-timing-function: var(--kg-ease-out);
+  will-change: transform;
+}
+@utility kb-interactive-slow {
+  transition-property: transform, background-color, color, box-shadow, border-color, opacity;
+  transition-duration: var(--kg-dur-normal);
+  transition-timing-function: var(--kg-ease-out);
+  will-change: transform;
+}
+
+/* Card hover: lift + glow với GPU acceleration */
+@utility kb-card-hover {
+  transition-property: transform, box-shadow, border-color, background-color;
+  transition-duration: var(--kg-dur-fast);
+  transition-timing-function: var(--kg-ease-out);
+  will-change: transform;
+}
+
+/* Easing presets (inline trong CSS để dùng với transition-timing-function) */
+@utility ease-out-expo {
+  transition-timing-function: var(--kg-ease-out);
+}
+@utility ease-out-quart {
+  transition-timing-function: var(--kg-ease-out);
+}
+@utility ease-smooth {
+  transition-timing-function: var(--kg-ease-in-out);
+}
+
+/* Active press scale đồng bộ */
+@utility kb-press {
+  &:active {
+    transform: scale(0.97);
+  }
+}
+@utility kb-press-sm {
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Sidebar nav item: transition width/opacity/transform */
+@utility kb-nav-item {
+  transition-property: width, opacity, margin, transform, background-color, color, border-color;
+  transition-duration: var(--kg-dur-normal);
+  transition-timing-function: var(--kg-ease-out);
+  will-change: transform, width, opacity;
+}
+
+/* Reduce motion: tôn trọng prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .kb-gpu,
+  .kb-interactive,
+  .kb-interactive-slow,
+  .kb-card-hover,
+  .kb-nav-item {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    will-change: auto;
+  }
+}
+
+/* Viết kịch bản — context menu (Radix portal trên body, ngoài Media Studio).
+   Component V3 dùng .studio-overlay-popover + bg-popover → trong suốt nếu
+   không có scope .media-studio-v3-root. Nền đặc theo token Creator. */
+.kb-script-context-menu {
+  background-color: var(--kb-surface, #ffffff) !important;
+  color: var(--kb-text, #111111) !important;
+  border: 1px solid var(--kb-border, #e0e0e0) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16) !important;
+}
+
+.kb-script-context-menu [role="menuitem"] {
+  color: var(--kb-text, #111111) !important;
+}
+
+.kb-script-context-menu [role="menuitem"][data-highlighted] {
+  background-color: var(--kb-overlay-soft, rgba(0, 0, 0, 0.06)) !important;
+  color: var(--kb-text, #111111) !important;
+}

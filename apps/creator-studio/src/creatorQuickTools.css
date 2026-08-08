@@ -1,0 +1,92 @@
+.workspace-studio .quick-tools-panel {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  color: #e9eaee;
+  background: #252526;
+}
+
+.workspace-studio .quick-tools-panel__header {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px 8px 12px;
+  border-bottom: 1px solid #3e3e42;
+}
+
+.workspace-studio .quick-tools-panel__header > div,
+.workspace-studio .quick-tools-panel__header span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.workspace-studio .quick-tools-panel__header > div { gap: 9px; }
+.workspace-studio .quick-tools-panel__header span { align-items: flex-start; flex-direction: column; }
+.workspace-studio .quick-tools-panel__header svg { width: 17px; color: var(--creator-accent); }
+.workspace-studio .quick-tools-panel__header strong { font-size: 12px; }
+.workspace-studio .quick-tools-panel__header small { color: var(--creator-text-muted); font-size: var(--creator-type-meta); line-height: 1.4; }
+.workspace-studio .quick-tools-panel__header > button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px ;
+  color: #8a8d96;
+  background: transparent;
+  font-size: 18px;
+}
+.workspace-studio .quick-tools-panel__header > button:hover { color: #e9eaee; background: #2d2d30; }
+
+.workspace-studio .quick-tools-panel__scroll { min-height: 0; padding: 8px; overflow-y: auto; }
+.workspace-studio .quick-tools-panel__section {
+  padding: 8px 2px 6px;
+  color: #a9acb4;
+  font-size: var(--creator-type-meta);
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.workspace-studio .quick-tools-panel__illustration-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.workspace-studio .quick-tools-panel__item {
+  display: flex;
+  min-width: 0;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px ;
+  color: #a9acb4;
+  background: transparent;
+  font-size: var(--creator-type-meta);
+  line-height: 1.2;
+  text-align: left;
+}
+.workspace-studio .quick-tools-panel__item:hover { border-color: #34363d; color: #e9eaee; background: #2d2d30; }
+.workspace-studio .quick-tools-panel__item[data-active="true"] { border-color: var(--creator-accent-line); color: var(--creator-accent); background: var(--creator-accent-soft); }
+.workspace-studio .quick-tools-panel__item:disabled { cursor: not-allowed; opacity: .35; }
+.workspace-studio .quick-tools-panel__item > svg { width: 15px; height: 15px; flex: none; }
+.workspace-studio .quick-tools-panel__item > span { display: flex; min-width: 0; align-items: center; gap: 5px; }
+.workspace-studio .quick-tools-panel__item > span svg { width: 13px; height: 13px; flex: none; }
+.workspace-studio .quick-tools-panel__illustration-grid .quick-tools-panel__item { align-items: stretch; flex-direction: column; padding: 5px; }
+.workspace-studio .quick-tools-panel__illustration-grid .quick-tools-panel__item > svg { width: 100%; height: auto; }
+
+.workspace-studio [data-quick-tool-illustration] { overflow: visible; }
+.workspace-studio .quick-tool-illustration__frame { fill: #0c0d10; stroke: #292b31; }
+.workspace-studio .quick-tool-illustration__horizon,
+.workspace-studio .quick-tool-illustration__text { fill: none; stroke: #353841; stroke-width: 2; stroke-linecap: round; }
+.workspace-studio .quick-tool-illustration__subject { fill: #24262c; stroke: #5b5e68; }
+.workspace-studio .quick-tool-illustration__accent { fill: none; stroke: #e25656; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.workspace-studio .quick-tool-illustration__blink { fill: none; stroke: #e25656; stroke-width: 2; stroke-linecap: round; }
+.workspace-studio .quick-tool-illustration__highlight { fill: var(--creator-accent-soft); stroke: var(--creator-accent); }
+.workspace-studio .quick-tool-illustration__region { fill: rgb(210 65 65 / 14%); stroke: #d34a4a; }
+.workspace-studio .quick-tool-illustration__region--redact-rectangle { fill: #1e1e1e; }
+.workspace-studio .quick-tool-illustration__region--blur-region { fill: rgb(138 141 150 / 30%); stroke-dasharray: 2 2; }
+.workspace-studio .quick-tool-illustration__region--pixelate-region { fill: #31343b; stroke-dasharray: 4 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-studio .quick-tools-panel *,
+  .workspace-studio [data-quick-tools-boundary] * { animation: none !important; transition: none !important; }
+}

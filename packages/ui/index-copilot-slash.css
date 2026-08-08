@@ -1,0 +1,59 @@
+/* =========================================================
+   COPILOT SLASH MENU — shared style (K2 28/05)
+   CopilotSlashMenu component dùng class `studio-copilot-slash-*`. CSS gốc
+   scope dưới `.media-studio-v3-root`. CreatorInputArea (chat ngoài Studio) cũng
+   reuse component — cần rule global. Token theo design system kb-*.
+   ========================================================= */
+.studio-copilot-slash-menu {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.studio-copilot-slash-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  transition: background-color 120ms ease;
+  cursor: pointer;
+}
+
+.studio-copilot-slash-item:hover,
+.studio-copilot-slash-item--active {
+  background: var(--kb-overlay-soft);
+}
+
+.studio-copilot-slash-cmd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--kb-accent);
+}
+
+.studio-copilot-slash-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--kb-text-muted);
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-copilot-slash-footer {
+  padding: 6px 12px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  opacity: 0.6;
+  color: var(--kb-text-faint);
+  border-top: 1px solid var(--kb-border-subtle);
+}
+
+/* Scope Studio gốc giữ override cao hơn (đã định nghĩa trong studio.css) */

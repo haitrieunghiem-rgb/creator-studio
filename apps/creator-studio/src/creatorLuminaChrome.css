@@ -1,0 +1,101 @@
+/* Top edit controls copied from the Lumina Pro Studio handoff. */
+.workspace-studio .creator-studio-context__action {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px ;
+  color: #9a9da6;
+  background: transparent;
+  font-size: 0;
+  font-weight: 600;
+}
+
+.workspace-studio .creator-studio-context__action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.workspace-studio .creator-studio-context__right {
+  gap: 2px;
+}
+
+.workspace-studio .studio-editor-frame {
+  min-width: 0;
+  margin: 0 var(--creator-content-gutter) var(--creator-content-gutter);
+  overflow: hidden;
+  border-radius: var(--creator-content-radius);
+  background: var(--creator-bg);
+}
+
+.workspace-studio .creator-studio-context__action:hover:not(:disabled) {
+  color: #e9eaee;
+  background: #26282e;
+}
+
+.workspace-studio .creator-studio-context__action[data-active="true"] {
+  border-color: var(--creator-accent-line);
+  color: var(--creator-accent);
+  background: var(--creator-accent-soft);
+}
+
+.workspace-studio .creator-studio-context__action:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.workspace-studio .creator-window-chrome__right-slot .studio-editor-header-history,
+.workspace-studio .creator-window-chrome__right-slot button[aria-label^="Scenes ("] {
+  display: none;
+}
+
+.workspace-studio .creator-window-chrome .studio-export-titlebar-btn {
+  display: inline-flex;
+  width: 28px !important;
+  min-width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+
+.workspace-studio .creator-window-chrome__right-slot,
+.workspace-studio .creator-window-chrome__right-slot > .media-studio-v3-root {
+  width: auto;
+  min-width: max-content;
+  flex: 0 0 auto;
+}
+
+.workspace-studio .creator-window-chrome .studio-export-titlebar-label {
+  display: none;
+}
+
+.workspace-studio .studio-lumina-timeline__title {
+  flex: 0 0 auto;
+  color: #c9cbd2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.workspace-studio .studio-lumina-timeline .studio-timeline-tools-scroll {
+  scrollbar-width: none;
+}
+
+.workspace-studio .media-studio-v3-root .studio-lumina-assets__rail {
+  gap: 2px;
+  padding: 4px 8px;
+}
+
+.workspace-studio .creator-video-studio[data-sidebar-open="false"]
+  .media-studio-v3-root .studio-lumina-assets {
+  display: none;
+}
+
+.workspace-studio .creator-video-studio[data-sidebar-open="false"]
+  .media-studio-v3-root .studio-editor-workspace--lumina {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+}

@@ -1,0 +1,260 @@
+﻿.media-studio-v3-root .studio-copilot-composer--multiline textarea {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--foreground);
+  outline: none;
+  box-shadow: none;
+  resize: none;
+}
+
+.media-studio-v3-root .studio-copilot-composer--multiline textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-copilot-composer-hint {
+  margin-top: 4px;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-copilot-thread {
+  gap: 1rem;
+  padding-inline: 2px;
+}
+
+/* Wizard chat compact 11–12px. */
+.media-studio-v3-root .studio-copilot-thread--wizard {
+  padding-inline: 14px;
+  align-items: stretch;
+  width: 100%;
+  gap: 0.35rem;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.media-studio-v3-root .studio-copilot-thread--wizard > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+.media-studio-v3-root .studio-copilot-thread--wizard .studio-copilot-assistant-text,
+.media-studio-v3-root .studio-copilot-thread--wizard .studio-wizard-feed-line {
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.media-studio-v3-root .studio-copilot-thread--wizard .studio-wizard-feed-line--muted {
+  font-size: 10px;
+}
+
+.media-studio-v3-root .studio-copilot-thread--wizard b,
+.media-studio-v3-root .studio-copilot-thread--wizard strong {
+  font-weight: 600;
+  font-size: inherit;
+}
+
+.media-studio-v3-root .studio-copilot-thread--wizard .font-medium {
+  font-weight: 500;
+  font-size: inherit;
+}
+
+.media-studio-v3-root .studio-copilot-thread--wizard .text-kb-sm {
+  font-size: 11px;
+}
+
+.media-studio-v3-root .studio-copilot-thread--wizard .studio-loading-row {
+  font-size: 10px;
+  padding: 6px 8px;
+}
+
+.media-studio-v3-root .studio-wizard-load-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+  font-size: 10px;
+  color: var(--muted-foreground);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--background);
+}
+
+.media-studio-v3-root .studio-wizard-feed-line {
+  width: 100%;
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--foreground);
+}
+
+.media-studio-v3-root .studio-wizard-feed-line--muted {
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.media-studio-v3-root .studio-wizard-part {
+  width: 100%;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  padding: 5px 0;
+}
+
+.media-studio-v3-root .studio-wizard-part__head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+
+.media-studio-v3-root .studio-wizard-part__title {
+  font-weight: 600;
+}
+
+.media-studio-v3-root .studio-wizard-part__head:hover .studio-wizard-part__toggle {
+  color: var(--foreground);
+}
+
+.media-studio-v3-root .studio-wizard-part__label--done {
+  text-decoration: line-through;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-wizard-part__summary {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-wizard-part__toggle {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-wizard-part__body {
+  margin-top: 4px;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-wizard-part__meta {
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  word-break: break-word;
+}
+
+.media-studio-v3-root .studio-wizard-steps-block {
+  width: 100%;
+}
+
+.media-studio-v3-root .studio-wizard-steps-block__head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-wizard-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.media-studio-v3-root .studio-wizard-step {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.media-studio-v3-root .studio-wizard-step--plain {
+  cursor: default;
+}
+
+.media-studio-v3-root .studio-wizard-step__spacer {
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.media-studio-v3-root .studio-wizard-step__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.media-studio-v3-root .studio-wizard-step__dur,
+.media-studio-v3-root .studio-wizard-step__hint {
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.media-studio-v3-root .studio-wizard-step__detail {
+  margin: 4px 0 6px 22px;
+  max-height: 8rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-wizard-pipeline-live {
+  margin: 0;
+  max-height: 10rem;
+  overflow-y: auto;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.media-studio-v3-root .studio-wizard-debug-done {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.media-studio-v3-root .studio-wizard-debug-done p {
+  font-size: inherit;
+}
+
+.media-studio-v3-root .studio-wizard-debug-done code {
+  font-size: 10px;
+  padding: 4px 6px;
+}

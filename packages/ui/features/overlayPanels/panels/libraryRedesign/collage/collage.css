@@ -1,0 +1,221 @@
+/* ============================================================
+   Ghép ảnh (Canva) — style theo token thư viện (.creator-library).
+   Không màu/bo góc thô; dùng --accent / --surface / --fg*.
+   ============================================================ */
+.collage-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--fg1);
+  /* Gạch ngăn header (titlebar 3 nút traffic) với thân — đồng bộ viewer/lưới (#42424B/#000). */
+  border-top: 1px solid #42424B;
+}
+
+/* ---- Toolbar ---- */
+/* Nền = --bg (đen tuyền phủ đều, 12/06) — surface-2 tạo dải xám lệch titlebar #000. */
+.collage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.collage-tb-group { display: flex; align-items: center; gap: 6px; }
+.collage-tb-group.center { flex: 1; justify-content: center; }
+.collage-title { font-weight: 600; font-size: 13px; margin-left: 4px; color: var(--fg2); letter-spacing: 0.01em; }
+
+/* Khớp Btn V2 §5: 28px, bo 6 (--radius-md), viền --border, press scale .97 */
+.collage-tbtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 6px);
+  background: var(--surface-2);
+  color: var(--fg1);
+  font-size: var(--text-sm, 12px); font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-fast, 0.12s), border-color var(--dur-fast, 0.12s), transform var(--dur-fast, 0.12s);
+}
+.collage-tbtn:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-strong); }
+.collage-tbtn:active:not(:disabled) { transform: scale(0.97); }
+.collage-tbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.collage-tbtn.icon { width: 28px; padding: 0; justify-content: center; }
+.collage-tbtn.ghost { background: transparent; border-color: transparent; }
+.collage-tbtn.ghost:hover { background: var(--surface-2); border-color: var(--border); }
+/* fg-on-accent — KHÔNG hardcode #fff: dark --accent = gần-trắng → chữ trắng/nền trắng */
+.collage-tbtn.primary {
+  background: var(--accent); border-color: transparent; color: var(--fg-on-accent);
+}
+.collage-tbtn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.collage-dd { position: relative; }
+/* Menu thả — khuôn V2 §5: bo 10, padding 5, item 30px/12px, bóng GỌN, dark kính kg-glass-pop */
+.collage-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 60;
+  min-width: 184px; padding: 5px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(26, 26, 28, 0.14), 0 2px 6px rgba(26, 26, 28, 0.08);
+  display: flex; flex-direction: column; gap: 1px;
+  animation: kglib-pop var(--dur-fast, 0.12s) var(--ease-out, ease-out);
+}
+.creator-library[data-theme="dark"] .collage-menu {
+  background: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+.collage-menu-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 30px; padding: 0 10px; border: 0; cursor: pointer; text-align: left;
+  background: transparent; color: var(--fg1); border-radius: var(--radius-md, 6px); font-size: var(--text-sm, 12px);
+}
+/* hover = thanh đặc nguyên hàng MÀU NHẤN (V2) */
+.collage-menu-item:hover { background: var(--menu-accent); color: var(--menu-accent-fg); }
+.collage-menu-item:hover small { color: var(--menu-accent-fg); opacity: 0.8; }
+.collage-menu-item small { color: var(--fg3); }
+
+/* ---- Body ---- */
+.collage-body { display: flex; flex: 1; min-height: 0; }
+
+.collage-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--surface-2);
+  background-image:
+    linear-gradient(45deg, rgba(128,128,128,0.14) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(128,128,128,0.14) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.14) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.14) 75%);
+  background-size: 22px 22px;
+  background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+}
+
+/* ---- Inspector ---- */
+/* Nền = --bg (gương Inspector thư viện: nền trang + viền 1px) */
+.collage-inspector {
+  width: 264px;
+  flex: 0 0 264px;
+  border-left: 1px solid var(--border);
+  background: var(--bg);
+  overflow-y: auto;
+  padding: 10px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.collage-insp-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  text-align: center; color: var(--fg3); font-size: 12px; padding: 24px 8px;
+}
+.collage-insp-head {
+  display: flex; align-items: center; gap: 7px;
+  font-weight: 700; font-size: 13px; color: var(--fg1);
+  padding-bottom: 4px; border-bottom: 1px solid var(--border-strong);
+}
+.collage-insp-sec { display: flex; flex-direction: column; gap: 9px; }
+.collage-insp-sec.canvas-sec { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-strong); }
+.collage-sublabel { font-size: 11.5px; font-weight: 600; color: var(--fg2); display: flex; justify-content: space-between; }
+.collage-sublabel b { color: var(--fg1); }
+
+/* swatches */
+.collage-swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.collage-swatch {
+  aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--border-strong);
+  cursor: pointer; padding: 0; position: relative; overflow: hidden;
+}
+.collage-swatch.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.collage-swatch.custom { display: grid; place-items: center; color: var(--fg2); background: var(--surface-2); }
+.collage-swatch.custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* inputs */
+.collage-input {
+  width: 100%; border: 1px solid var(--border); border-radius: var(--radius-md, 6px);
+  background: var(--surface-2); color: var(--fg1); font-size: 12.5px;
+  padding: 7px 9px; font-family: inherit;
+}
+.collage-input.ta { resize: vertical; min-height: 56px; line-height: 1.4; }
+.collage-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+
+.collage-row { display: flex; gap: 8px; align-items: flex-end; }
+.collage-row.gap { gap: 8px; }
+.collage-num { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--fg2); flex: 1; }
+.collage-num input {
+  border: 1px solid var(--border); border-radius: var(--radius-md, 6px); background: var(--surface-2);
+  color: var(--fg1); padding: 6px 8px; font-size: 12.5px; width: 100%;
+}
+.collage-num input:focus { outline: none; border-color: var(--accent); }
+
+.collage-seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-md, 6px); overflow: hidden; }
+.collage-seg.full { display: flex; }
+.collage-seg.full .collage-segbtn { flex: 1; }
+.collage-segbtn {
+  min-width: 34px; height: 28px; border: none; background: var(--surface-2); color: var(--fg2);
+  cursor: pointer; font-size: var(--text-sm, 12px); font-weight: 600; display: grid; place-items: center;
+  border-right: 1px solid var(--border);
+}
+.collage-segbtn:last-child { border-right: none; }
+.collage-segbtn:hover { background: var(--surface-3); color: var(--fg1); }
+/* active đảo màu — fg-on-accent, không hardcode #fff (dark accent = gần-trắng) */
+.collage-segbtn.on { background: var(--accent); color: var(--fg-on-accent); }
+
+.collage-bigbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; height: 30px; border-radius: var(--radius-md, 6px); border: 1px solid transparent;
+  background: var(--accent); color: var(--fg-on-accent); font-weight: 600; font-size: 12px; cursor: pointer;
+}
+.collage-bigbtn:hover:not(:disabled) { background: var(--accent-hover); }
+.collage-bigbtn:disabled { opacity: 0.55; cursor: default; }
+.collage-bigbtn.ghost { background: var(--surface-2); color: var(--fg1); border-color: var(--border); }
+.collage-bigbtn.ghost:hover { background: var(--surface-3); border-color: var(--border-strong); }
+.collage-bigbtn.danger { background: transparent; color: var(--danger); border-color: var(--border); }
+.collage-bigbtn.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: var(--danger); }
+
+.collage-linkbtn {
+  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+  background: none; border: none; color: var(--fg2); font-size: 11.5px; cursor: pointer; padding: 2px 0;
+}
+.collage-linkbtn:hover { color: var(--accent); }
+.collage-linkbtn.on { color: var(--accent); font-weight: 700; }
+
+/* text edit overlay */
+.collage-text-edit {
+  border: 1px dashed var(--accent);
+  background: rgba(255,255,255,0.04);
+  outline: none; resize: none; overflow: hidden; padding: 0; margin: 0;
+  box-shadow: 0 0 0 3px var(--ring); z-index: 30;
+}
+
+/* thanh xác nhận cắt ảnh (nổi giữa-dưới stage) */
+.collage-crop-bar {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; z-index: 35;
+  padding: 7px 9px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.collage-crop-hint { font-size: 12px; color: var(--fg2); margin: 0 4px 0 6px; }
+
+.collage-loading {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: var(--overlay); color: var(--fg1); font-size: 13px; z-index: 40;
+}
+
+.collage-error {
+  flex: 1; display: flex; flex-direction: column; gap: 12px;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 32px; color: var(--fg1); background: var(--bg);
+}
+.collage-error b { font-size: 15px; color: var(--danger); }
+.collage-error pre {
+  max-width: 560px; max-height: 240px; overflow: auto; white-space: pre-wrap;
+  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 10px;
+  padding: 12px 14px; font-size: 12px; color: var(--fg2); text-align: left;
+}
+.collage-error .collage-bigbtn { width: auto; padding: 0 20px; }

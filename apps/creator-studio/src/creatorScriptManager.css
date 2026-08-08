@@ -1,0 +1,185 @@
+.creator-app-shell.workspace-script .qlkb-root {
+  --qlkb-accent: var(--creator-accent);
+  --qlkb-accent-fg: var(--creator-accent-fg);
+}
+
+.creator-script-manager-bar {
+  justify-content: space-between;
+  padding-inline: 16px;
+}
+
+.creator-script-manager-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.creator-script-manager-title strong {
+  color: var(--qlkb-t-hi);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.creator-script-manager-title span {
+  color: var(--qlkb-t-lo);
+  font-size: 11px;
+}
+
+.creator-script-create-scrim {
+  position: absolute;
+  z-index: 13;
+  inset: 0;
+  display: grid;
+  padding: 24px;
+  background: transparent;
+  place-items: center;
+}
+
+.creator-script-create-dialog {
+  display: grid;
+  width: min(380px, 100%);
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 6px;
+  color: var(--qlkb-t-hi);
+  background: #101013;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 52%);
+}
+
+.creator-script-create-dialog label {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.creator-script-create-dialog input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 4px;
+  outline: none;
+  color: var(--qlkb-t-hi);
+  background: #18181d;
+  font: inherit;
+  font-size: 13px;
+}
+
+.creator-script-create-dialog input:focus {
+  border-color: var(--qlkb-accent);
+  outline: 1px solid var(--qlkb-accent);
+}
+
+.creator-script-create-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.creator-script-create-actions button {
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 4px;
+  color: var(--qlkb-t-hi);
+  background: rgba(255, 255, 255, .06);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.creator-script-create-actions button[type='submit'] {
+  border-color: var(--qlkb-accent);
+  color: #1d1004;
+  background: var(--qlkb-accent);
+}
+
+.creator-script-create-actions button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.creator-script-delete-scrim {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  display: grid;
+  padding: 24px;
+  place-items: center;
+  background: rgba(0, 0, 0, .68);
+}
+
+.creator-script-delete-confirm {
+  display: grid;
+  width: min(430px, 100%);
+  grid-template-columns: 38px 1fr;
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: 4px ;
+  color: var(--qlkb-t-hi);
+  background: #101013;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+}
+
+.creator-script-delete-confirm__icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px ;
+  color: #ff6961;
+  background: rgba(255, 69, 58, .12);
+  place-items: center;
+}
+
+.creator-script-delete-confirm strong {
+  display: block;
+  margin-top: 1px;
+  font-size: 15px;
+}
+
+.creator-script-delete-confirm p {
+  margin: 6px 0 0;
+  color: var(--qlkb-t-mid);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.creator-script-delete-confirm__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.creator-script-delete-confirm__actions button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 4px ;
+  color: var(--qlkb-t-hi);
+  background: rgba(255, 255, 255, .06);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.creator-script-delete-confirm__actions button:last-child {
+  border-color: #ff453a;
+  color: #fff;
+  background: #c9342c;
+}
+
+.creator-script-delete-confirm__actions button:focus-visible {
+  outline: 2px solid var(--qlkb-accent);
+  outline-offset: 2px;
+}
+
+.creator-script-delete-confirm__actions button:disabled {
+  cursor: wait;
+  opacity: .55;
+}

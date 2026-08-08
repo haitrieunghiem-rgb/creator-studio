@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      "@core/i18n": ["./src/creatorI18n.ts"],
+      "@core/*": ["../../packages/core/*"],
+      "@ui/*": ["../../packages/ui/*"],
+      "@v3/*": ["../../packages/ui/features/mediaStudioV3/*"]
+    }
+  },
+  "include": [
+    "src/main.tsx",
+    "../../packages/ui/features/mediaStudioV3/compat/global-types.d.ts"
+  ]
+}

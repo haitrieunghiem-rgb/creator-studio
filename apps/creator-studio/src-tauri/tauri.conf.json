@@ -1,0 +1,196 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Creator Studio",
+  "version": "0.1.0",
+  "identifier": "io.github.haitrieunghiem.creatorstudio",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Creator Studio",
+        "width": 1050,
+        "height": 656,
+        "center": true,
+        "fullscreen": false,
+        "maximized": false,
+        "minWidth": 960,
+        "minHeight": 600,
+        "resizable": true,
+        "visible": false,
+        "dragDropEnabled": false,
+        "decorations": false,
+        "backgroundColor": "#08090b"
+      }
+    ],
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      },
+      "csp": "default-src 'self' customprotocol: asset:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ipc: http://ipc.localhost asset: http://asset.localhost blob: data: https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' asset: http://asset.localhost blob: data: https://i.ytimg.com; media-src 'self' asset: http://asset.localhost blob: data:; font-src 'self' data:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": false,
+    "externalBin": [
+      "binaries/ffmpeg"
+    ],
+    "targets": [
+      "nsis"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "mp4",
+          "webm",
+          "mkv",
+          "mov",
+          "m4v",
+          "avi",
+          "mpeg",
+          "mpg",
+          "wmv"
+        ],
+        "name": "Creator Studio Video",
+        "description": "Mở và xem trước bằng Creator Studio",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "png",
+          "jpg",
+          "jpeg",
+          "webp",
+          "gif",
+          "bmp",
+          "avif",
+          "tif",
+          "tiff",
+          "ico",
+          "heic",
+          "heif",
+          "psd"
+        ],
+        "name": "Creator Studio Image",
+        "description": "Mở và xem trước bằng Creator Studio",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "mp3",
+          "wav",
+          "m4a",
+          "aac",
+          "flac",
+          "ogg",
+          "opus",
+          "weba",
+          "wma"
+        ],
+        "name": "Creator Studio Audio",
+        "description": "Mở và xem trước bằng Creator Studio",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "htm",
+          "html",
+          "shtml",
+          "mhtml",
+          "xht",
+          "xhtml",
+          "svg",
+          "pdf",
+          "txt",
+          "text",
+          "log",
+          "md",
+          "mdx",
+          "csv",
+          "tsv",
+          "srt",
+          "vtt",
+          "json",
+          "jsonl",
+          "yaml",
+          "yml",
+          "toml",
+          "xml",
+          "ini",
+          "conf",
+          "css",
+          "scss",
+          "less",
+          "js",
+          "jsx",
+          "mjs",
+          "cjs",
+          "ts",
+          "tsx",
+          "py",
+          "rs",
+          "go",
+          "java",
+          "c",
+          "cc",
+          "cpp",
+          "h",
+          "hpp",
+          "cs",
+          "sh",
+          "ps1",
+          "bat",
+          "cmd",
+          "sql",
+          "graphql",
+          "gql",
+          "vue",
+          "svelte",
+          "astro"
+        ],
+        "name": "Creator Studio Document",
+        "description": "Mở và xem trước bằng Creator Studio",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "doc",
+          "docx",
+          "xls",
+          "xlsx",
+          "ppt",
+          "pptx",
+          "odt",
+          "ods",
+          "odp",
+          "rtf",
+          "zip",
+          "rar",
+          "7z",
+          "tar",
+          "gz",
+          "bz2"
+        ],
+        "name": "Creator Studio Binary Document",
+        "description": "Mở và xem trước bằng Creator Studio",
+        "role": "Viewer"
+      }
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../../../third_party/mediapipe/LICENSE": "MEDIAPIPE_LICENSE.txt",
+      "../../../third_party/fonts/OFL-1.1.txt": "FONT_LICENSE.txt",
+      "binaries/FFMPEG_LICENSE.txt": "FFMPEG_LICENSE.txt"
+    }
+  }
+}

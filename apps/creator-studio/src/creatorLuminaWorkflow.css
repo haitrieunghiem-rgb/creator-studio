@@ -1,0 +1,171 @@
+.workspace-studio .creator-lumina-workflow {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  background: #15161b;
+}
+
+.workspace-studio .creator-lumina-workflow__presets {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding: 4px 12px 8px;
+  border-bottom: 1px solid rgb(255 255 255 / 5%);
+}
+
+.workspace-studio .creator-lumina-workflow__presets button {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 4px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 4px ;
+  background: #2d2d30;
+  color: #c9cbd2;
+  font-size: var(--creator-type-meta);
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-studio .creator-lumina-workflow__presets button:hover:not(:disabled),
+.workspace-studio .creator-lumina-workflow__presets button[aria-pressed="true"] {
+  border-color: var(--creator-accent-line);
+  color: #fff;
+  background: var(--creator-accent-soft);
+}
+
+.workspace-studio .creator-lumina-workflow__presets button:disabled {
+  cursor: not-allowed;
+  opacity: .38;
+}
+
+.workspace-studio .creator-lumina-workflow__steps {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 12px;
+  overflow-y: auto;
+}
+
+.workspace-studio .creator-lumina-workflow__step {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: 1px;
+  border: 1px solid transparent;
+  border-radius: 4px ;
+  background: transparent;
+}
+
+.workspace-studio .creator-lumina-workflow__step[data-state="active"] {
+  border-color: var(--creator-accent-line);
+  background: var(--creator-accent-soft);
+}
+
+.workspace-studio .creator-lumina-workflow__step[data-state="done"] {
+  background: rgb(40 200 64 / 6%);
+}
+
+.workspace-studio .creator-lumina-workflow__done {
+  display: grid;
+  width: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  color: #28c840;
+}
+
+.workspace-studio .creator-lumina-workflow__done svg { width: 16px; height: 16px; }
+
+.workspace-studio .creator-lumina-workflow__step[data-state="idle"] .creator-lumina-workflow__done,
+.workspace-studio .creator-lumina-workflow__step[data-state="off"] .creator-lumina-workflow__done {
+  color: #3a3d44;
+}
+
+.workspace-studio .creator-lumina-workflow__step > strong {
+  min-width: 0;
+  flex: 1;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-studio .creator-lumina-workflow__step strong {
+  color: var(--creator-text);
+  font-size: var(--creator-type-body);
+  font-weight: 600;
+}
+
+.workspace-studio .creator-lumina-workflow__switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  flex: 0 0 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px ;
+  background: var(--creator-accent);
+}
+
+.workspace-studio .creator-lumina-workflow__switch i {
+  position: absolute;
+  top: 2px;
+  left: 17px;
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left .15s;
+}
+
+.workspace-studio .creator-lumina-workflow__switch[aria-checked="false"] { background: #33363d; }
+.workspace-studio .creator-lumina-workflow__switch[aria-checked="false"] i { left: 2px; }
+
+.workspace-studio .creator-lumina-workflow__footer {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+  align-items: center;
+  padding: 4px 12px;
+  border-top: 1px solid rgb(255 255 255 / 6%);
+}
+
+.workspace-studio .creator-lumina-workflow__footer > span,
+.workspace-studio .creator-lumina-workflow__footer > small {
+  color: #8a8d96;
+  font-size: 11px;
+}
+
+.workspace-studio .creator-lumina-workflow__footer > div {
+  grid-column: 1 / -1;
+  color: #ff7b72;
+  font-size: var(--creator-type-meta);
+}
+
+.workspace-studio .creator-lumina-workflow__footer > button {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px ;
+  background: var(--creator-accent);
+  color: #ffffff;
+  font-size: var(--creator-type-body, 12px);
+  font-weight: 700;
+}
+
+.workspace-studio .creator-lumina-workflow__footer > button:disabled { opacity: .5; }

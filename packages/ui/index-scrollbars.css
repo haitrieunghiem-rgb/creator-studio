@@ -1,0 +1,30 @@
+/* Hide scrollbar nhưng vẫn cho phép scroll qua programmatic scrollTop set.
+   Dùng cho SectionTitlesColumn (col 1 trong ScriptView) — sync scroll với editor. */
+.kg-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.kg-no-scrollbar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Thanh cuộn MẢNH theo token kb — CHỈ hiện khi nội dung tràn (overflow-y-auto).
+   Dùng cho overlay Dịch nhanh: dịch dài hơn cả màn → kẹp trần rồi cuộn, có
+   thanh mảnh báo "còn nữa, cuộn xuống" thay vì ẩn tịt (trông như bị cắt). */
+.kb-scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--kb-border) transparent; }
+.kb-scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.kb-scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.kb-scrollbar-thin::-webkit-scrollbar-thumb { background: var(--kb-border); border-radius: 999px; }
+.kb-scrollbar-thin::-webkit-scrollbar-thumb:hover { background: var(--kb-text-faint); }
+
+/* Script editor (kịch bản) — spacing giữa các section paragraph.
+   Browser contenteditable wrap mỗi line break (Enter) thành <div>; section đầu tiên
+   thường là text node trực tiếp (không trong <div>). margin-top: 12px trên mỗi <div>
+   tạo khoảng cách giữa section 1↔2 và 2↔3 mà không cần padding cho text node. */
+.kg-script-editor > div {
+  margin-top: 12px;
+  width: 100%;
+  max-width: 100%;
+}
+.kg-script-editor > div:first-child {
+  margin-top: 0;
+}
+.kg-script-editor > br + div,
+.kg-script-editor > div:has(> br:only-child) {
+  margin-top: 12px;
+}

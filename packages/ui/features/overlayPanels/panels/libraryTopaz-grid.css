@@ -1,0 +1,77 @@
+/* ============================================================
+   GRID + CARDS
+   ============================================================ */
+.creator-library .content-main { flex: 1; min-height: 0; position: relative; }
+.creator-library .grid-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 20px 22px 90px; }
+.creator-library .grp { margin-bottom: 28px; }
+.creator-library .grp-head { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; }
+.creator-library .grp-ic {
+  width: 24px; height: 24px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--tc) 14%, transparent); color: var(--tc);
+}
+.creator-library .grp-title { font-size: var(--text-base); font-weight: 600; color: var(--fg1); letter-spacing: -0.01em; }
+.creator-library .grp-count {
+  font-size: var(--text-2xs); font-weight: 600; color: var(--fg3); font-family: var(--font-mono);
+  background: var(--surface-2); padding: 2px 8px; border-radius: 999px;
+}
+
+.creator-library .grid { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 16px; }
+.creator-library .grid > * { min-width: 0; }
+.creator-library .grid.gallery { gap: 18px; }
+
+.creator-library .card {
+  display: flex; flex-direction: column; cursor: pointer; min-width: 0;
+  border-radius: calc(var(--card-radius) + 3px);
+  outline: none; transition: transform var(--dur-fast) var(--ease-out);
+}
+.creator-library .card-thumb {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--surface-2); border: 1px solid var(--border);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-base) var(--ease-out);
+}
+.creator-library .card[data-layout="gallery"] .card-thumb { aspect-ratio: 16 / 10; }
+.creator-library .card:hover .card-thumb { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.creator-library .card.is-active .card-thumb { border-color: var(--kb-accent); box-shadow: 0 0 0 3px var(--ring); }
+.creator-library .card.is-selected .card-thumb { border-color: var(--kb-accent); }
+.creator-library .card:active { transform: scale(0.985); }
+
+.creator-library .card-check {
+  position: absolute; top: 8px; left: 8px; width: 20px; height: 20px;
+  border-radius: var(--radius-sm); cursor: pointer;
+  background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.7);
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  opacity: 0;
+  transition: opacity var(--dur-fast), background var(--dur-fast);
+}
+.creator-library .card:hover .card-check, .creator-library .card.is-selected .card-check { opacity: 1; }
+/* dark: accent = trắng → check phải lật màu nền, không thì trắng-trên-trắng */
+.creator-library .card-check.on { background: var(--kb-accent); border-color: var(--kb-accent); color: var(--kb-accent-solid-fg); opacity: 1; }
+.creator-library .card-fav {
+  position: absolute; top: 8px; right: 8px; color: var(--secondary);
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+}
+.creator-library .card-fav svg { fill: var(--secondary); }
+.creator-library .card-typebadge {
+  position: absolute; bottom: 8px; left: 8px; width: 22px; height: 22px;
+  border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.55); color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.creator-library .card-typebadge .ico { color: color-mix(in srgb, var(--tc) 60%, #fff); }
+
+.creator-library .card-body { padding: 9px 3px 2px; min-width: 0; }
+.creator-library .card-name {
+  font-size: var(--text-sm); font-weight: 500; color: var(--fg1); line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.creator-library .card[data-layout="gallery"] .card-name { font-size: var(--text-base); }
+.creator-library .card-meta { display: flex; align-items: center; gap: 7px; margin-top: 3px; font-size: var(--text-xs); color: var(--fg3); font-family: var(--font-mono); }
+.creator-library .dot-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--fg3); opacity: 0.6; flex: none; }
+
+.creator-library .empty-state, .creator-library .insp-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; color: var(--fg3);
+}
+.creator-library .empty-state p, .creator-library .insp-empty p { font-size: var(--text-base); margin: 0; }

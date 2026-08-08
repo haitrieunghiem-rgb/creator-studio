@@ -1,0 +1,172 @@
+/* =========================================================
+   TOAST — DOM-injection helper (showToast / journalToast)
+   Style class shared, một lần duy nhất ở CSS bundle.
+   ========================================================= */
+.kb-toast-region {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--kb-z-toast, 12000);
+  display: flex;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.kb-toast-accent {
+  --toast-accent: var(--kb-info, #5b7fa3);
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--toast-accent) 7%, var(--kb-surface-overlay, var(--kb-surface, #fff)));
+  color: var(--kb-text, #1a1b1f);
+  border: 1px solid var(--kb-border, rgba(127, 127, 127, 0.28));
+  box-shadow: var(--kg-elev-2);
+  font-size: var(--kg-font-size-sm);
+  font-weight: 400;
+}
+
+.kb-toast-accent:not(.kb-toast-item) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: var(--kb-z-toast, 12000);
+  transform: translateX(-50%);
+  animation: kb-toast-standalone-in var(--kg-dur-normal) var(--kg-ease-spring);
+}
+
+.kb-toast-item {
+  position: relative;
+  display: flex;
+  min-height: 40px;
+  max-height: min(260px, calc(100vh - 32px));
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  pointer-events: auto;
+  animation: kb-toast-in var(--kg-dur-normal) var(--kg-ease-spring);
+}
+
+.kb-toast-item::before {
+  content: '';
+  align-self: stretch;
+  width: 3px;
+  flex: 0 0 3px;
+  border-radius: 999px;
+  background: var(--toast-accent);
+}
+
+.kb-toast-item[data-type='success'] { --toast-accent: var(--kb-success, #4f8f6d); }
+.kb-toast-item[data-type='warn'] { --toast-accent: var(--kb-warning, #a87824); }
+.kb-toast-item[data-type='error'] { --toast-accent: var(--kb-danger, #b84f61); }
+
+.kb-toast-message {
+  min-width: 0;
+  max-height: min(220px, calc(100vh - 72px));
+  flex: 1;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  white-space: pre-line;
+}
+
+.kb-toast-dismiss {
+  display: inline-flex;
+  height: 26px;
+  width: 26px;
+  align-self: flex-start;
+  flex: 0 0 26px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--kb-text-muted, #6b6b6b);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kb-toast-dismiss:hover {
+  background: var(--kb-overlay-soft, rgba(127, 127, 127, 0.1));
+  color: var(--kb-text, #1a1b1f);
+}
+
+.kb-toast-dismiss:focus-visible {
+  outline: 2px solid var(--toast-accent);
+  outline-offset: 1px;
+}
+
+.kb-toast-item.is-leaving {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+@keyframes kb-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kb-toast-standalone-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-toast-accent {
+    animation: none !important;
+  }
+
+  .kb-toast-item.is-leaving {
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes kb-ripple {
+  0%   { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(35); opacity: 0; }
+}
+
+@keyframes kb-card-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.02); }
+}
+
+/* Shimmer loading — dùng cho skeleton trong khi AI viết draft. Gradient
+   trượt từ trái sang phải, lặp vô hạn. Sử dụng `--kb-overlay-soft` để
+   reflect cả light/dark theme. */
+@keyframes kb-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.kb-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--kb-overlay-soft) 0%,
+    var(--kb-overlay-hard) 50%,
+    var(--kb-overlay-soft) 100%
+  );
+  background-size: 200% 100%;
+  animation: kb-shimmer 1.6s linear infinite;
+}
+
+/* Popover mount: fade-in + slight scale + slide-up. Dùng cho PostingTargetCell
+   và các popover compound khác. CSS thuần thay framer-motion để tránh case
+   mount-state stuck ở opacity 0 khi portal-ed. */
+@keyframes kb-popover-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.kb-popover-pop {
+  animation: kb-popover-pop var(--kg-dur-fast) var(--kg-ease-out);
+  transform-origin: top center;
+}

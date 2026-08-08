@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["refinements", "note"],
+  "properties": {
+    "refinements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1920,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sceneId", "assetId", "candidateId", "sourceStartSec", "sourceEndSec"],
+        "properties": {
+          "sceneId": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "assetId": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "candidateId": { "type": "string", "minLength": 3, "maxLength": 3 },
+          "sourceStartSec": { "type": "number", "minimum": 0, "maximum": 86400 },
+          "sourceEndSec": { "type": "number", "minimum": 0.1, "maximum": 86400 }
+        }
+      }
+    },
+    "note": { "type": "string", "maxLength": 2000 }
+  }
+}

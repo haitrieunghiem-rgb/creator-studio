@@ -1,0 +1,218 @@
+﻿/* === Press feedback — toàn Media Studio V3 === */
+.media-studio-v3-root :where(
+  .studio-pressable,
+  .studio-left-rail-btn,
+  .studio-asset-rail-btn,
+  .studio-copilot-icon-btn,
+  .studio-copilot-composer-action,
+  .studio-copilot-folder-chip-clear,
+  .studio-copilot-slash-item,
+  .studio-copilot-choice,
+  .studio-wizard-asset-chip__play,
+  .studio-wizard-part__head,
+  .studio-wizard-steps-block__head,
+  .studio-wizard-step:not(.studio-wizard-step--plain),
+  .studio-voice-ab-toggle,
+  .studio-chrome-toolbar :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"]))
+) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.media-studio-v3-root :where(
+  .studio-pressable,
+  .studio-left-rail-btn,
+  .studio-asset-rail-btn,
+  .studio-copilot-icon-btn,
+  .studio-copilot-composer-action,
+  .studio-copilot-folder-chip-clear,
+  .studio-copilot-slash-item,
+  .studio-copilot-choice,
+  .studio-wizard-asset-chip__play,
+  .studio-wizard-part__head,
+  .studio-wizard-steps-block__head,
+  .studio-wizard-step:not(.studio-wizard-step--plain),
+  .studio-voice-ab-toggle,
+  .studio-chrome-toolbar :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"]))
+) {
+  transition:
+    transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background-color 0.12s ease,
+    color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.media-studio-v3-root :where(
+  .studio-pressable,
+  .studio-left-rail-btn,
+  .studio-asset-rail-btn,
+  .studio-copilot-icon-btn,
+  .studio-copilot-composer-action,
+  .studio-copilot-folder-chip-clear,
+  .studio-copilot-slash-item,
+  .studio-copilot-choice,
+  .studio-wizard-asset-chip__play,
+  .studio-wizard-part__head,
+  .studio-wizard-steps-block__head,
+  .studio-wizard-step:not(.studio-wizard-step--plain),
+  .studio-voice-ab-toggle,
+  .studio-chrome-toolbar :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"]))
+):active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.92);
+}
+
+.media-studio-v3-root :where(
+  .studio-pressable,
+  .studio-copilot-icon-btn,
+  .studio-copilot-composer-action,
+  .studio-wizard-asset-chip__play,
+  .studio-track-toggle
+) :where(svg, .studio-track-toggle__icon, .studio-pressable__icon) {
+  transition: transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.media-studio-v3-root :where(
+  .studio-pressable,
+  .studio-copilot-icon-btn,
+  .studio-copilot-composer-action,
+  .studio-wizard-asset-chip__play,
+  .studio-track-toggle
+):active:not(:disabled) :where(svg, .studio-track-toggle__icon, .studio-pressable__icon) {
+  transform: scale(0.92);
+}
+
+/* Timeline — track mute / visibility toggles */
+.media-studio-v3-root .studio-track-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.media-studio-v3-root .studio-track-toggle--mute-on {
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-track-toggle--mute-off {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 12%, transparent);
+}
+
+.media-studio-v3-root .studio-track-toggle--view-on {
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-track-toggle--view-off {
+  color: color-mix(in srgb, var(--muted-foreground) 55%, var(--foreground));
+  background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
+}
+
+.media-studio-v3-root .studio-track-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+}
+
+.media-studio-v3-root .studio-track-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.media-studio-v3-root .studio-track-volume-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-studio-v3-root .studio-wizard-asset-chip--voice .studio-wizard-asset-chip__icon,
+  .media-studio-v3-root .studio-timeline-audio-clip,
+  .media-studio-v3-root :where(
+    .studio-pressable,
+    .studio-left-rail-btn,
+    .studio-asset-rail-btn,
+    .studio-copilot-icon-btn,
+    .studio-copilot-composer-action,
+    .studio-copilot-folder-chip-clear,
+    .studio-copilot-slash-item,
+    .studio-copilot-choice,
+    .studio-wizard-asset-chip__play,
+    .studio-wizard-part__head,
+    .studio-wizard-steps-block__head,
+    .studio-wizard-step:not(.studio-wizard-step--plain),
+    .studio-voice-ab-toggle,
+    .studio-track-toggle,
+    .studio-chrome-toolbar button
+  ),
+  .media-studio-v3-root .studio-track-toggle__icon {
+    animation: none;
+    transition: none;
+  }
+
+  .media-studio-v3-root :where(
+    .studio-pressable,
+    .studio-left-rail-btn,
+    .studio-asset-rail-btn,
+    .studio-copilot-icon-btn,
+    .studio-copilot-composer-action,
+    .studio-copilot-folder-chip-clear,
+    .studio-copilot-slash-item,
+    .studio-copilot-choice,
+    .studio-wizard-asset-chip__play,
+    .studio-wizard-part__head,
+    .studio-wizard-steps-block__head,
+    .studio-wizard-step:not(.studio-wizard-step--plain),
+    .studio-voice-ab-toggle,
+    .studio-track-toggle,
+    .studio-chrome-toolbar button
+  ):active {
+    transform: none;
+  }
+}
+
+.media-studio-v3-root .studio-short-nav-bar--edges {
+  position: absolute;
+  z-index: 40;
+  top: 50%;
+  right: 8px;
+  left: 8px;
+  min-height: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.media-studio-v3-root .studio-short-nav-edge-btn {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+.media-studio-v3-root .studio-short-nav-edge-btn:hover:not(:disabled) {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.media-studio-v3-root .studio-short-nav-edge-btn:disabled {
+  opacity: 0.35;
+}

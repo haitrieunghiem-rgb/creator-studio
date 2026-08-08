@@ -1,0 +1,45 @@
+/* ============================================================
+   Thư viện — app styles (built on Topaz tokens)
+   ============================================================ */
+.creator-library, .creator-library * { box-sizing: border-box; }
+.creator-library, .creator-library { margin: 0; height: 100%; }
+.creator-library {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg1);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+/* Portal (popover/confirm) chỉ mượn TOKEN scope — KHÔNG ăn nền + height của shell.
+   Bug 12/06: nền đặc + height 100% kế thừa phủ ĐEN cả cửa sổ khi mở menu/dialog. */
+.creator-library.lib-pop-portal,
+.creator-library.lib-confirm-portal {
+  background: transparent;
+  height: auto;
+  overflow: visible;
+}
+.creator-library[data-theme="light"] body { background: #cdc9da; }
+.creator-library button { font-family: inherit; }
+.creator-library .ico { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+/* Scrollbar mảnh đồng bộ với Cài đặt, thay thanh mặc định quá dày. */
+.creator-library ::-webkit-scrollbar { width: 10px; height: 10px; }
+.creator-library ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+.creator-library ::-webkit-scrollbar-thumb:hover { background: var(--fg3); }
+.creator-library ::-webkit-scrollbar-track { background: transparent; }
+.creator-library { --card-radius: 6px; }
+
+/* (Gỡ khung macOS GIẢ .desktop/.stage/.macwin/.mac-* + letterbox 1440px từ mockup
+   bundle — đã chứng minh KHÔNG nơi nào render. View mount trong floating panel,
+   3 nút giao thông THẬT do PanelShell/host vẽ; không cần frame giả.) */
+.creator-library .theme-toggle {
+  width: 30px; height: 30px; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--fg2); border-radius: var(--radius-md);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast);
+}
+.creator-library .theme-toggle:hover { background: var(--surface-3); color: var(--fg1); }
+
+/* Gạch ngăn cách header (titlebar) với thân — vẽ ở mép trên app-body để KHÔNG bị
+   layer composited .grid-scroll phủ (xem libraryChrome.css). Full width, rõ trên #000. */
+.creator-library .app-body { flex: 1; min-height: 0; display: flex; border-top: 1px solid #42424B; }
+.creator-library .app-body.single { display: block; }

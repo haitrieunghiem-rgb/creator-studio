@@ -1,0 +1,154 @@
+.creator-file-viewer {
+  --creator-bg: var(--kb-bg, #0b0b0c);
+  --creator-chrome: var(--kb-chrome, #111113);
+  --creator-surface: var(--kb-surface, #161618);
+  --creator-raised: var(--kb-surface-alt, #1d1d20);
+  --creator-border: var(--kb-border, #2c2c30);
+  --creator-text: var(--kb-text, #f1f1ef);
+  --creator-muted: var(--kb-text-muted, #98989f);
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  grid-template-rows: 40px minmax(0, 1fr);
+  color: var(--creator-text);
+  background: var(--creator-bg);
+}
+
+.creator-file-viewer__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--creator-border);
+  background: #000;
+  user-select: none;
+}
+
+.creator-file-viewer__title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 0;
+  max-width: calc(100% - 280px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.creator-file-viewer__title strong {
+  max-width: min(60vw, 640px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creator-file-viewer__title span {
+  flex-shrink: 0;
+  color: var(--creator-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.creator-file-viewer__actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  padding-right: 8px;
+}
+
+.creator-file-viewer__actions button,
+.creator-file-viewer__nav {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 4px ;
+  color: var(--creator-muted);
+  background: transparent;
+  -webkit-app-region: no-drag;
+}
+
+.creator-file-viewer__actions button:hover,
+.creator-file-viewer__nav:hover,
+.creator-file-viewer__actions button:focus-visible,
+.creator-file-viewer__nav:focus-visible {
+  border-color: var(--creator-border);
+  color: var(--creator-text);
+  background: var(--creator-raised);
+}
+
+.creator-file-viewer__stage {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  overflow: hidden;
+}
+
+.creator-file-viewer__content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.creator-file-viewer__content img,
+.creator-file-viewer__content video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: var(--creator-chrome);
+}
+
+.creator-file-viewer__content iframe {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--creator-border);
+  border-radius: 4px ;
+  background: var(--creator-surface);
+}
+
+.creator-file-viewer__audio,
+.creator-file-viewer__error {
+  width: min(520px, 80vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px;
+  border: 1px solid var(--creator-border);
+  border-radius: 4px ;
+  background: var(--creator-surface);
+}
+
+.creator-file-viewer__audio audio {
+  width: 100%;
+}
+
+.creator-file-viewer__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-color: var(--creator-border);
+  border-radius: 50%;
+  background: var(--creator-surface);
+}
+
+.creator-file-viewer__nav.is-left { left: 14px; }
+.creator-file-viewer__nav.is-right { right: 14px; }
+
+.creator-file-viewer__loading {
+  color: var(--creator-muted);
+  font-size: 12px;
+}

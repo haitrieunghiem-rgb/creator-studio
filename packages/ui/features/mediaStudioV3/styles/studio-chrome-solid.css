@@ -1,0 +1,144 @@
+/* === UI chrome: nền/viền solid, không alpha wash === */
+
+/* Radix portal (body) — primary CTA resolve đúng token Creator */
+html:has(.media-studio-v3-root) :where(.bg-primary) {
+  background-color: var(--primary, var(--kb-accent-solid, var(--kb-bamboo))) !important;
+}
+
+html:has(.media-studio-v3-root) :where(.text-primary-foreground) {
+  color: var(--primary-foreground, var(--kb-bamboo-fg, #0e0e0e)) !important;
+}
+
+.media-studio-v3-root .studio-docked-panel,
+.media-studio-v3-root .panel {
+  background-color: var(--card) !important;
+}
+
+.media-studio-v3-root .studio-chrome-toolbar {
+  background-color: var(--card) !important;
+  min-height: 2.25rem;
+}
+
+.media-studio-v3-root .studio-chrome-toolbar :where(button, [role="button"]) {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+}
+
+.media-studio-v3-root .studio-chrome-toolbar :where(button, [role="button"]) svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.media-studio-v3-root :where(.bg-muted\/50, .bg-muted\/40, .bg-muted\/30, .bg-muted\/20) {
+  background-color: var(--secondary) !important;
+}
+
+.media-studio-v3-root :where(.bg-accent\/50) {
+  background-color: var(--accent) !important;
+}
+
+.media-studio-v3-root :where(.hover\:bg-foreground\/5):hover,
+.media-studio-v3-root :where(.hover\:bg-foreground\/10):hover {
+  background-color: var(--accent) !important;
+}
+
+.media-studio-v3-root :where(.bg-foreground\/5, .bg-foreground\/3) {
+  background-color: var(--secondary) !important;
+}
+
+.media-studio-v3-root :where(.border-foreground\/10, .border-foreground\/15, .border-foreground\/30, .border-muted\/30) {
+  border-color: var(--border) !important;
+}
+
+/* Tailwind alpha utilities → nền/viền đặc (Studio không glass/transparent wash) */
+.media-studio-v3-root :where(
+  .bg-secondary\/20,
+  .bg-secondary\/30,
+  .bg-secondary\/40,
+  .bg-secondary\/50,
+  .bg-secondary\/60,
+  .bg-secondary\/80,
+  .focus-within\:bg-secondary\/50:focus-within
+) {
+  background-color: var(--secondary) !important;
+}
+
+.media-studio-v3-root :where(
+  .bg-background\/20,
+  .bg-background\/40,
+  .bg-background\/50
+) {
+  background-color: var(--background) !important;
+}
+
+.media-studio-v3-root :where(.hover\:bg-background\/40:hover) {
+  background-color: var(--accent) !important;
+}
+
+.media-studio-v3-root :where(
+  .bg-primary\/5,
+  .bg-primary\/10,
+  .bg-primary\/15,
+  .bg-primary\/20,
+  .bg-primary\/40,
+  .bg-primary\/50,
+  .hover\:bg-primary\/15:hover
+) {
+  background-color: var(--primary-muted) !important;
+}
+
+.media-studio-v3-root :where(
+  .bg-destructive\/5,
+  .bg-destructive\/10,
+  .bg-destructive\/20
+) {
+  background-color: var(--destructive-muted) !important;
+}
+
+.media-studio-v3-root :where(.hover\:bg-secondary\/60:hover) {
+  background-color: var(--accent) !important;
+}
+
+.media-studio-v3-root :where(.hover\:bg-destructive\/10:hover) {
+  background-color: var(--destructive-muted) !important;
+}
+
+.media-studio-v3-root :where(
+  .border-border\/50,
+  .border-border\/60,
+  .border-border\/80,
+  .border-t.border-border\/50
+) {
+  border-color: var(--border) !important;
+}
+
+.media-studio-v3-root :where(
+  .border-primary\/50,
+  .border-primary\/60,
+  .focus-within\:border-primary\/60:focus-within
+) {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border)) !important;
+}
+
+.media-studio-v3-root :where(
+  .border-destructive\/10,
+  .border-destructive\/20,
+  .border-destructive\/40
+) {
+  border-color: color-mix(in srgb, var(--destructive) 50%, var(--border)) !important;
+}
+
+.media-studio-v3-root :where(.placeholder\:text-muted-foreground\/70)::placeholder {
+  color: var(--muted-foreground) !important;
+  opacity: 1;
+}
+
+/* Copilot chrome — luôn đục */
+.media-studio-v3-root .studio-copilot-pill {
+  background-color: var(--secondary) !important;
+}
+
+.media-studio-v3-root .studio-copilot-icon-btn--active {
+  background-color: var(--primary-muted) !important;
+  color: var(--primary) !important;
+}

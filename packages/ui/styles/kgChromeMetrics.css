@@ -1,0 +1,77 @@
+/* SSOT — chrome titlebar và ô tìm dùng chung giữa các workspace. */
+
+:root,
+html.kg-chrome-injected {
+  --kg-chrome-h: 40px;
+  --kg-chrome-traffic-inset-left: 12px;
+  --kg-chrome-traffic-gap: 8px;
+  --kg-chrome-search-w: 260px;
+  --kg-chrome-search-h: 28px;
+  --kg-chrome-search-gap: 8px;
+  --kg-chrome-search-px: 12px;
+  --kg-chrome-search-font: 12px;
+  --kg-chrome-search-leading: 18px;
+}
+
+.kg-chrome-search,
+.kg-panel-search-field,
+.libbar-search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--kg-chrome-search-gap);
+  width: var(--kg-chrome-search-w);
+  min-width: var(--kg-chrome-search-w);
+  max-width: var(--kg-chrome-search-w);
+  height: var(--kg-chrome-search-h);
+  padding: 0 var(--kg-chrome-search-px);
+  margin: 0;
+  border-radius: 999px;
+}
+
+.kg-chrome-search input,
+.kg-panel-search-field input,
+.libbar-search input {
+  flex: 1;
+  min-width: 0;
+  height: var(--kg-chrome-search-leading);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: var(--kg-chrome-search-font);
+  line-height: var(--kg-chrome-search-leading);
+}
+
+.kg-chrome-toolbar-row {
+  display: grid;
+  grid-template-columns: 1fr var(--kg-chrome-search-w) 1fr auto;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--kg-chrome-h);
+  box-sizing: border-box;
+}
+
+.kg-chrome-toolbar-row .kg-chrome-search-slot,
+.kg-chrome-toolbar-row .libbar-search-zone,
+.kg-chrome-toolbar-row .kg-panel-search-zone {
+  grid-column: 2;
+  width: var(--kg-chrome-search-w);
+  justify-self: center;
+  flex: none;
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+
+.kg-chrome-toolbar-row > .kg-chrome-toolbar-trail,
+.kg-chrome-toolbar-row > .libbar-trail,
+.kg-chrome-toolbar-row > .kg-panel-toolbar-trail {
+  grid-column: 4;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kg-chrome-traffic-gap);
+}

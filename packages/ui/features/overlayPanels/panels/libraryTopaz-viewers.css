@@ -1,0 +1,94 @@
+/* ============================================================
+   FAUX THUMBNAILS
+   ============================================================ */
+.creator-library .thumb-art { position: absolute; inset: 0; display: flex; }
+.creator-library .fx { width: 100%; height: 100%; display: flex; }
+.creator-library .fx-blank, .creator-library .fx-photo, .creator-library .fx-illus, .creator-library .fx-split { width: 100%; height: 100%; }
+.creator-library .fx-split { display: flex; }
+.creator-library .fx-split > div { flex: 1; }
+.creator-library .fx-illus { position: relative; }
+.creator-library .fx-illus .dot { position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(255,255,255,0.55); top: 22%; left: 16%; }
+.creator-library .fx-illus .dot.d2 { width: 18%; height: 18%; top: 55%; left: 60%; background: rgba(255,255,255,0.4); }
+
+/* dark editor screenshot */
+.creator-library .fx-editor { flex-direction: column; gap: 5%; padding: 8%; background: #16161c; }
+.creator-library .fx-editor .fx-row { height: 8%; border-radius: 3px; background: var(--c); opacity: 0.7; }
+.creator-library .fx-editor .fx-canvas { flex: 1; border-radius: 4px; background: linear-gradient(135deg, #23232c, #14141a); }
+.creator-library .fx-editor .fx-timeline { display: flex; gap: 4%; height: 16%; }
+.creator-library .fx-editor .fx-timeline span { flex: 1; border-radius: 3px; background: color-mix(in srgb, var(--c) 55%, #2a2a35); }
+
+/* chat-style screenshot */
+.creator-library .fx-chat { background: #f3f3f5; }
+.creator-library .fx-chat .fx-side { width: 30%; background: #e2e2e8; }
+.creator-library .fx-chat .fx-msgs { flex: 1; padding: 9%; display: flex; flex-direction: column; gap: 7%; }
+.creator-library .fx-chat .b { height: 13%; border-radius: 5px; }
+.creator-library .fx-chat .b.l { width: 70%; background: #d9d9e2; align-self: flex-start; }
+.creator-library .fx-chat .b.r { width: 55%; background: var(--c); opacity: 0.8; align-self: flex-end; }
+.creator-library .fx-chat .b.short { width: 40%; }
+
+/* doc screenshots */
+.creator-library .fx-doc { flex-direction: column; gap: 7%; padding: 11% 12%; background: #101016; }
+.creator-library .fx-doc.light { background: #fbfbfd; }
+.creator-library .fx-doc .ln { height: 6%; border-radius: 3px; background: rgba(255,255,255,0.12); width: 100%; }
+.creator-library .fx-doc.light .ln { background: rgba(20,16,30,0.1); }
+.creator-library .fx-doc .ln.h { height: 10%; width: 55%; background: var(--c); opacity: 0.85; }
+
+/* login screen */
+.creator-library .fx-login { background: #0e0e14; align-items: center; justify-content: center; }
+.creator-library .fx-login.light { background: #f4f4f8; }
+.creator-library .fx-login .card { width: 64%; display: flex; flex-direction: column; gap: 9px; padding: 12px; background: #1a1a22; border-radius: 6px; }
+.creator-library .fx-login .ln { height: 9px; border-radius: 3px; background: var(--c); opacity: 0.8; width: 60%; margin: 0 auto 4px; }
+.creator-library .fx-login .btn { height: 13px; border-radius: 4px; background: rgba(255,255,255,0.14); }
+.creator-library .fx-login .btn.ghost { background: rgba(255,255,255,0.07); }
+
+/* waveform */
+.creator-library .fx-wave { align-items: center; justify-content: center; gap: 6%; padding: 0 10%;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, #0c0c10), #0c0c10); }
+.creator-library .fx-wave span { flex: 1; min-width: 1px; border-radius: 2px; background: var(--c); opacity: 0.85; align-self: center; }
+
+/* markdown / pdf doc thumb */
+.creator-library .fx-md { flex-direction: column; gap: 6%; padding: 12%; background: var(--surface); position: relative; }
+.creator-library .fx-md .hsh { position: absolute; top: 10%; left: 7%; font-family: var(--font-mono); color: var(--c); font-weight: 700; font-size: 18px; }
+.creator-library .fx-md .ln { height: 6%; border-radius: 3px; background: var(--border-strong); width: 100%; margin-left: 14%; }
+.creator-library .fx-md .ln.h { height: 9%; width: 60%; background: var(--c); opacity: 0.85; margin-left: 14%; }
+.creator-library .fx-pdf { flex-direction: column; gap: 6%; padding: 14% 13% 10%; background: #fff; position: relative; }
+.creator-library .fx-pdf .badge { position: absolute; top: 0; right: 0; background: var(--red-500); color: #fff; font-size: 9px; font-weight: 700; padding: 3px 6px; border-bottom-left-radius: 6px; font-family: var(--font-sans); }
+.creator-library .fx-pdf .ln { height: 6%; border-radius: 2px; background: #d7d7df; width: 100%; }
+.creator-library .fx-pdf .ln.h { height: 10%; width: 64%; background: #9a9aa6; }
+
+.creator-library .thumb-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.55); color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.creator-library .thumb-play .ico svg, .creator-library .thumb-play svg { margin-left: 2px; }
+.creator-library .thumb-dur {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,0.55); color: #fff; font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 500; padding: 2px 6px; border-radius: 5px;
+}
+
+/* ============================================================
+   BATCH BAR
+   ============================================================ */
+.creator-library .batchbar {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; z-index: 20;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full); box-shadow: var(--shadow-lg);
+  animation: kglib-bbar var(--dur-base) var(--ease-out);
+}
+@keyframes kglib-bbar { from { opacity: 0; transform: translate(-50%, 12px); } }
+.creator-library .batch-count { font-size: 13px; color: var(--fg2); }
+.creator-library .batch-count b { color: var(--fg1); }
+.creator-library .batch-btn {
+  display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border: 0; cursor: pointer; background: transparent; color: var(--fg1);
+  border-radius: var(--radius-full); font-size: 13px; font-weight: 500;
+}
+.creator-library .batch-btn:hover { background: var(--surface-2); }
+.creator-library .batch-btn .ico { color: var(--fg2); }
+.creator-library .batch-btn.danger:hover { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.creator-library .batch-btn.danger:hover .ico { color: var(--danger); }
+.creator-library .batch-btn.ghost { color: var(--fg2); }

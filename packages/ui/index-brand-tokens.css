@@ -1,0 +1,117 @@
+/* =========================================================
+   CREATOR_STUDIO BRAND TOKENS — single source of truth.
+   Spec: docs/creator-brand-system.md
+   Mọi component dùng CSS var thay vì hardcode.
+   ========================================================= */
+:root {
+  /* Color palette */
+  --kg-color-moonstone:  #E8E6DE;
+  --kg-color-ink:        #1A1B1F;
+  --kg-color-ink-deep:   #0F1013;
+  /* Gold bỏ 27/05 → mapped về orchid để code cũ không crash */
+  --kg-color-lunar-gold: #2d8ceb;   /* @deprecated — mapped → topaz (dark CTA) */
+  --kg-color-bamboo:     #4A7BA8;   /* @deprecated — mapped → moonsilver (light CTA) */
+  --kg-color-ember:      #C45B3D;
+  --kg-color-mist:       #B8B8B0;
+  --kg-color-twilight:   #3A3D4A;
+
+  /* Extended surfaces/accent colors used by legacy app panels.
+     @deprecated P0 DS 2026-05-26 — migrate callers sang --kb-* / ink-*.
+     Retcon values ≈ Mono Aubergine; grep trước khi xóa hẳn. */
+  --kg-color-white: #ffffff;
+  --kg-color-black: #000000;
+  --kg-color-surface-night: #0a0a0a;   /* ≈ --kb-surface-alt dark */
+  --kg-color-surface-deep: #0a0a0a;    /* ≈ --kb-surface-alt dark */
+  --kg-color-surface-card: #0a0a0a;
+  --kg-color-surface-ink: #1a1a1a;     /* ≈ ink-7 */
+  --kg-color-surface-slate: #0a0a0a;
+  --kg-color-text-navy: #000000;
+  --kg-color-danger: #e11d48;          /* rose — sync --kb-danger light */
+  --kg-color-success: #16a34a;         /* sync --kb-success light */
+  /* Legacy accent aliases → moonsilver (UI) / topaz (dark CTA via --kb-* preferred) */
+  --kg-color-accent-pink: #4A7BA8;
+  --kg-color-accent-indigo: #4A7BA8;
+  --kg-color-accent-purple: #4A7BA8;
+  --kg-color-accent-teal: #4A7BA8;
+  --kg-color-accent-sky: #2563eb;
+  --kg-color-accent-aubergine: #4A1B3A;
+  --kg-color-accent-aubergine-deep: #3A1330;
+  --kg-color-accent-aubergine-mid: #7A2E5F;
+
+  --kg-gradient-brand: linear-gradient(135deg, #4A7BA8 0%, #E8E6DE 50%, #2d8ceb 100%);
+  --kg-gradient-creator: linear-gradient(135deg, #3A1330 0%, #4A1B3A 50%, #9D4078 100%);
+  --kg-gradient-twilight: radial-gradient(ellipse at top, #1f1c30 0%, #0c0a14 70%);
+
+  /* Typography — legacy --kg-font-size-* (rem-based) giữ cho code cũ. */
+  --kg-font-size-xs: 0.75rem;
+  --kg-font-size-sm: 0.875rem;
+  --kg-font-size-md: 1rem;
+  --kg-font-size-lg: 1.125rem;
+  --kg-font-size-xl: 1.25rem;
+  --kg-font-size-display-sm: 1.5rem;
+  --kg-font-size-display-md: 2rem;
+  --kg-font-size-display-lg: 2.5rem;
+
+  /* DS premium-dark scale (px-based, denser) — Design System §1. */
+  --kb-text-2xs:  10px;
+  --kb-text-xs:   11px;
+  --kb-text-sm:   12px;
+  --kb-text-base: 13px;
+  --kb-text-md:   14px;
+  --kb-text-lg:   15px;
+  --kb-text-xl:   18px;
+  --kb-text-2xl:  22px;
+  --kb-text-3xl:  28px;
+  --kb-text-4xl:  36px;
+
+  /* DS weight + tracking */
+  --kb-weight-regular:   400;
+  --kb-weight-medium:    500;
+  --kb-weight-semibold:  600;
+  --kb-weight-bold:      700;
+  --kb-weight-extrabold: 800;
+
+  --kb-tracking-display: -0.01em;
+  --kb-tracking-hero:    -0.02em;
+  --kb-tracking-caps:    0.08em;
+
+  /* DS spacing scale (4px grid) */
+  --kb-space-0:    0;
+  --kb-space-0_5:  2px;
+  --kb-space-1:    4px;
+  --kb-space-1_5:  6px;
+  --kb-space-2:    8px;
+  --kb-space-3:    12px;
+  --kb-space-4:    16px;
+  --kb-space-5:    20px;
+  --kb-space-6:    24px;
+  --kb-space-8:    32px;
+  --kb-space-10:   40px;
+  --kb-space-12:   48px;
+  --kb-space-16:   64px;
+  --kb-space-20:   80px;
+
+  /* Motion — easing */
+  --kg-ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --kg-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --kg-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Motion — duration */
+  --kg-dur-instant: 80ms;
+  --kg-dur-fast:    160ms;
+  --kg-dur-normal:  240ms;
+  --kg-dur-slow:    420ms;
+  --kg-dur-ambient: 1200ms;
+
+  /* Radius */
+  --kg-radius-button: 6px;
+  --kg-radius-card:   6px;
+  --kg-radius-modal:  6px;
+  --kg-radius-pill:   9999px;
+
+  /* Elevation */
+  --kg-elev-1: 0 1px 2px rgba(26,27,31,0.04), 0 1px 3px rgba(26,27,31,0.06);
+  --kg-elev-2: 0 4px 16px rgba(26,27,31,0.08);
+  --kg-elev-3: 0 16px 48px rgba(26,27,31,0.16);
+  --kg-elev-4: 0 24px 64px rgba(26,27,31,0.20);
+}

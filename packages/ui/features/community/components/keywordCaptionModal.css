@@ -1,0 +1,192 @@
+/* Keyword caption modal — portal body, token tự chứa (không kế thừa --kb-* từ html). */
+.kg-kw-caption-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-family: var(--kg-desktop-font-sans, "Nunito", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.kg-kw-caption-root[data-theme='dark'] {
+  --kc-backdrop: #000000;
+  --kc-card: #0a0a0a;
+  --kc-card-foot: #111113;
+  --kc-border: #2a2a30;
+  --kc-text: #ffffff;
+  --kc-muted: #a1a1aa;
+  --kc-faint: #6b6b73;
+  --kc-accent: var(--kb-accent-base-dark, #2d8ceb);
+  --kc-accent-hover: color-mix(in srgb, var(--kb-accent-base-dark, #2d8ceb), #ffffff 14%);
+  --kc-accent-fg: var(--kb-accent-fg-dark, #0c0a0e);
+  --kc-input-bg: #000000;
+}
+
+.kg-kw-caption-root[data-theme='light'] {
+  --kc-backdrop: #1a1b1f;
+  --kc-card: #ffffff;
+  --kc-card-foot: #f4f2ee;
+  --kc-border: #e2e0da;
+  --kc-text: #1a1b1f;
+  --kc-muted: #6b6b6b;
+  --kc-faint: #b0ada6;
+  --kc-accent: var(--kb-accent-base-light, #4a7ba8);
+  --kc-accent-hover: color-mix(in srgb, var(--kb-accent-base-light, #4a7ba8), #ffffff 14%);
+  --kc-accent-fg: var(--kb-accent-fg-light, #ffffff);
+  --kc-input-bg: #ffffff;
+}
+
+.kg-kw-caption-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--kc-backdrop);
+  opacity: 0.72;
+}
+
+.kg-kw-caption-root[data-theme='light'] .kg-kw-caption-backdrop {
+  opacity: 0.32;
+}
+
+.kg-kw-caption-card {
+  position: relative;
+  width: min(92vw, 400px);
+  background: var(--kc-card);
+  border: 1px solid var(--kc-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  color: var(--kc-text);
+  overflow: hidden;
+}
+
+.kg-kw-caption-body {
+  padding: 16px;
+}
+
+.kg-kw-caption-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.kg-kw-caption-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--kc-text);
+}
+
+.kg-kw-caption-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--kc-accent) 14%, transparent);
+  color: var(--kc-accent);
+  flex: none;
+}
+
+.kg-kw-caption-desc {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--kc-muted);
+}
+
+.kg-kw-caption-desc strong {
+  color: var(--kc-text);
+  font-weight: 600;
+}
+
+.kg-kw-caption-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--kc-muted);
+  margin-bottom: 6px;
+}
+
+.kg-kw-caption-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid var(--kc-border);
+  background: var(--kc-input-bg);
+  color: var(--kc-text);
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.kg-kw-caption-input::placeholder {
+  color: var(--kc-faint);
+  opacity: 1;
+}
+
+.kg-kw-caption-input:focus {
+  border-color: var(--kc-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--kc-accent) 22%, transparent);
+}
+
+.kg-kw-caption-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--kc-border);
+  background: var(--kc-card-foot);
+}
+
+.kg-kw-caption-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+  transition: background 120ms ease, color 120ms ease, transform 80ms ease;
+}
+
+.kg-kw-caption-btn:active {
+  transform: scale(0.97);
+}
+
+.kg-kw-caption-btn--ghost {
+  background: transparent;
+  color: var(--kc-muted);
+  border: 1px solid var(--kc-border);
+  min-width: auto;
+}
+
+.kg-kw-caption-btn--ghost:hover {
+  color: var(--kc-text);
+  background: color-mix(in srgb, var(--kc-text) 6%, transparent);
+}
+
+.kg-kw-caption-btn--primary {
+  background: var(--kc-accent);
+  color: var(--kc-accent-fg);
+}
+
+.kg-kw-caption-btn--primary:hover:not(:disabled) {
+  background: var(--kc-accent-hover);
+}
+
+.kg-kw-caption-btn--primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}

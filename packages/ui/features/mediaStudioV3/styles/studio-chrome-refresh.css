@@ -1,0 +1,259 @@
+/* === Studio chrome refresh (readability + depth) === */
+
+.media-studio-v3-root .studio-editor-header {
+  background: linear-gradient(
+    180deg,
+    var(--card) 0%,
+    color-mix(in srgb, var(--background) 85%, var(--card) 15%) 100%
+  );
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+/* Shell Studio luôn tối. */
+[data-kg-studio-shell="1"] {
+  color-scheme: dark;
+}
+
+/* Chỉ Export, Lịch sử và Cảnh trên titlebar. */
+[data-kg-studio-shell="1"] .studio-unified-titlebar {
+  background: var(--kb-surface-alt);
+  border-bottom-color: var(--kb-border);
+}
+
+[data-kg-studio-shell="1"] .studio-unified-titlebar-right .studio-editor-header-actions {
+  height: var(--kg-chrome-h, 40px);
+  align-items: center;
+}
+
+/* Portal titlebar — ngoài .media-studio-v3-root, giữ badge góc nút Lịch sử */
+[data-kg-studio-shell="1"] .studio-unified-titlebar-right .studio-copilot-header-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--kb-text-muted, #a6a39e);
+}
+
+[data-kg-studio-shell="1"] .studio-unified-titlebar-right .studio-copilot-header-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  z-index: 1;
+  display: flex;
+  min-width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--studio-accent, #2d8ceb);
+  color: #0c0814;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Timeline toolbar — nút icon 28px; KHÔNG ép SplitButton tên cảnh */
+.media-studio-v3-root .studio-timeline-toolbar .studio-timeline-icon-btn,
+.media-studio-v3-root .studio-chrome-dock .studio-timeline-icon-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+}
+
+.media-studio-v3-root .studio-timeline-toolbar .studio-timeline-icon-btn svg,
+.media-studio-v3-root .studio-chrome-dock .studio-timeline-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.media-studio-v3-root .studio-timeline-toolbar .studio-scene-split button,
+.media-studio-v3-root .studio-chrome-dock .studio-scene-split button {
+  width: auto;
+  min-width: 0;
+  height: 28px;
+  min-height: 28px;
+}
+
+.media-studio-v3-root .studio-chrome-dock .studio-timeline-dock-toolbar {
+  min-width: 0;
+}
+
+.media-studio-v3-root .studio-chrome-dock .studio-timeline-zoom-group {
+  flex-shrink: 0;
+}
+
+/* Transport chips — timecode / fps / Fit: cùng cao 28px, chữ 11px mono */
+.media-studio-v3-root .studio-chrome-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.media-studio-v3-root .studio-chrome-chip--timecode {
+  justify-content: flex-start;
+  min-width: 10.5rem;
+  max-width: 11.5rem;
+  overflow: hidden;
+}
+
+.media-studio-v3-root .studio-chrome-chip--narrow {
+  min-width: 4.5rem;
+}
+
+.media-studio-v3-root .studio-chrome-chip .studio-timecode-btn,
+.media-studio-v3-root .studio-chrome-chip span {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.media-studio-v3-root .studio-chrome-chip .studio-timecode-btn {
+  color: var(--primary);
+}
+
+.media-studio-v3-root .studio-chrome-dock [role="combobox"].studio-chrome-chip,
+.media-studio-v3-root .studio-preview-toolbar [role="combobox"].studio-chrome-chip {
+  height: 28px !important;
+  min-height: 28px;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  padding: 0 8px;
+  background: var(--secondary) !important;
+}
+
+/* Chrome dock — icon transport cùng chiều cao chip */
+.media-studio-v3-root .studio-chrome-dock .studio-timecode-wrap > div,
+.media-studio-v3-root .studio-chrome-dock button:not(.studio-chrome-chip),
+.media-studio-v3-root .studio-chrome-dock [role="combobox"]:not(.studio-chrome-chip) {
+  height: 28px;
+  min-height: 28px;
+}
+
+/* ── Hàng công cụ timeline ──
+   1) Vùng cuộn công cụ: GIẤU scrollbar (trước lộ nguyên thanh cuộn dưới icon).
+   2) Slider zoom: track bg-accent chìm trên nền card tối + thumb nền tối
+      → nhìn như "vòng tròn trôi giữa khoảng trống". Cho track/range/thumb
+      màu thấy được, thumb nhỏ gọn. */
+.media-studio-v3-root .studio-timeline-tools-scroll { scrollbar-width: none; }
+.media-studio-v3-root .studio-timeline-tools-scroll::-webkit-scrollbar { display: none; height: 0; }
+
+.media-studio-v3-root .studio-timeline-zoom-slider > span:first-child {
+  height: 3px;
+  background: var(--border);
+}
+.media-studio-v3-root .studio-timeline-zoom-slider > span:first-child > span {
+  background: var(--muted-foreground);
+}
+.media-studio-v3-root .studio-timeline-zoom-slider span[role="slider"] {
+  width: 11px;
+  height: 11px;
+  border: none;
+  background: var(--foreground);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--background) 60%, transparent);
+}
+
+/* ── Dock co giãn theo BỀ NGANG THẬT của panel (container query, 12/06) ──
+   Bố cục cũ 3 cụm cứng → màn hẹp cắt cụt nút ⛶. Giờ ẩn dần theo ưu tiên:
+   <600px: bỏ "/ tổng thời lượng" + thả min-width chip timecode;
+   <480px: bỏ select zoom (zoom vẫn còn menu chuột phải preview);
+   <640px (chế độ công cụ timeline): bỏ slider zoom (còn nút −/+), kẹp tên cảnh. */
+.media-studio-v3-root .studio-chrome-dock,
+.media-studio-v3-root .studio-timeline-toolbar {
+  container-type: inline-size;
+}
+@container (max-width: 600px) {
+  .media-studio-v3-root .studio-dock-duration { display: none; }
+  .media-studio-v3-root .studio-chrome-chip--timecode { min-width: 0; }
+}
+@container (max-width: 480px) {
+  .media-studio-v3-root .studio-chrome-dock [role="combobox"].studio-chrome-chip { display: none; }
+}
+@container (max-width: 640px) {
+  .media-studio-v3-root .studio-timeline-zoom-slider { display: none; }
+  .media-studio-v3-root .studio-scene-split button:first-child { max-width: 7rem; }
+}
+
+.media-studio-v3-root .studio-preview-toolbar .studio-timecode-wrap {
+  flex: none;
+}
+
+[data-kg-studio-shell="1"] .studio-titlebar-actions .studio-export-titlebar-btn {
+  width: auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+[data-kg-studio-shell="1"] .studio-short-nav-bar {
+  flex-wrap: nowrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+[data-kg-studio-shell="1"] .studio-short-nav-bar .studio-short-nav-status {
+  max-width: min(28vw, 200px);
+}
+
+.media-studio-v3-root .studio-right-sidebar {
+  background: var(--card);
+}
+
+.media-studio-v3-root .studio-editor-col-preview {
+  background: var(--studio-canvas-well, var(--secondary));
+}
+
+.media-studio-v3-root .studio-drop-zone {
+  min-height: 160px;
+  border-radius: 6px;
+  border-width: 1.5px;
+  background: color-mix(in srgb, var(--secondary) 88%, var(--studio-accent-soft) 12%);
+}
+
+.media-studio-v3-root .studio-empty-core-icon {
+  width: auto;
+  height: auto;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Auto Edit debug panel trong Studio — dùng accent tím, không kb-accent hồng shell */
+.media-studio-v3-root .ae-debug [data-selected='true'] {
+  background: color-mix(in srgb, var(--studio-accent) 12%, var(--kb-surface));
+}
+
+/* ── Thanh cuộn vùng TRACKS timeline — kéo để di chuyển ──
+   App có luật TOÀN CỤC ẩn sạch mọi scrollbar: `* { scrollbar-width: none !important }`
+   + `*::-webkit-scrollbar { display:none !important }` (index-tailwind-base.css).
+   Vì có `scrollbar-width` (chuẩn) nên Chromium BỎ QUA mọi `::-webkit-scrollbar`.
+   ⇒ Bật lại riêng vùng tracks bằng THUỘC TÍNH CHUẨN, specificity 2-class > `*`
+   nên thắng cả !important: thanh cuộn hiện và chiếm chỗ ổn định. */
+.media-studio-v3-root .studio-timeline-tracks-scroll {
+  scrollbar-width: auto !important;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 45%, transparent) transparent !important;
+}

@@ -1,0 +1,18 @@
+@import "tailwindcss" source(none);
+@import '@ui/index-font-theme.css';
+@import '@ui/index-brand-tokens.css';
+@import '@ui/index-animations-core.css';
+@import '@ui/index-typography.css';
+@import '@ui/index-scrollbars.css';
+@import '@ui/index-tailwind-base.css';
+@import '@ui/index-animations-toast.css';
+@import '@ui/index-native-picker.css';
+@import '@ui/index-overlays-confirm.css';
+@import '@ui/index-a11y.css';
+@import '@ui/index-micro-interactions.css';
+@import '@ui/index-theme-transition.css';
+@import '@ui/index-copilot-slash.css';
+
+@source ".";
+@source "../../../packages/ui";
+@source "../../../packages/core";

@@ -1,0 +1,113 @@
+.workspace-studio .studio-lumina-timeline-toolbar {
+  position: absolute;
+  z-index: 4;
+  top: -44px;
+  right: 0;
+  display: flex;
+  width: 52%;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 10px;
+  border-left: 0;
+  background: #0c0d10;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar > strong {
+  flex: none;
+  color: #c9cbd2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar > span {
+  overflow: hidden;
+  color: #6d7079;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #8a8d96;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions > button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px ;
+  background: transparent;
+  color: inherit;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions > button:hover:not(:disabled),
+.workspace-studio .studio-lumina-timeline-toolbar__actions > button[data-active="true"] {
+  color: var(--creator-accent);
+  background: rgb(255 255 255 / 7%);
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions > button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions svg {
+  width: 15px;
+  height: 15px;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions > i {
+  width: 1px;
+  height: 16px;
+  flex: 0 0 1px;
+  margin: 0 3px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions > input {
+  width: 88px;
+  height: 5px;
+  appearance: none;
+  border-radius: 4px ;
+  background: #26282e;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions > input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #c9cbd2;
+}
+
+.workspace-studio .studio-lumina-timeline-toolbar__actions > .studio-lumina-timeline-toolbar__zoom-in {
+  width: 32px;
+  flex-basis: 32px;
+  padding: 0;
+}
+
+.workspace-studio :is(
+  .studio-timeline-audio-clip--voice,
+  .studio-timeline-audio-clip--bgm
+) {
+  background-size: 180% 100%;
+}
+
+@media (max-width: 1120px) {
+  .workspace-studio .studio-lumina-timeline-toolbar__actions > input {
+    width: 54px;
+  }
+}

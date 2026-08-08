@@ -1,0 +1,56 @@
+/* Moon-breath idle loader — KHÔNG spinner xoay, phù hợp persona điềm tĩnh. */
+@keyframes kg-moon-breath {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+.kg-loading {
+  animation: kg-moon-breath 2s var(--kg-ease-in-out) infinite;
+}
+.kg-loading-icon svg {
+  animation: kg-moon-breath 2s var(--kg-ease-in-out) infinite;
+}
+
+/* Reveal "hiện lên" mượt — entrance dùng chung cho overlay/panel/cửa sổ nổi:
+   fade + nhích lên + phóng nhẹ (spring-ish). Same spirit panelIn của browser chrome
+   nhưng hợp cửa-sổ-đầy (origin giữa). Áp bằng class `kg-reveal` lên root khi mount. */
+@keyframes kg-reveal {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.kg-reveal {
+  /* `backwards`: giữ frame đầu (opacity 0) lúc mount để không nháy, nhưng KHÔNG
+     `forwards` → kết thúc trả opacity/transform về base (tránh ghim đè opacity
+     focus-grey của PanelShell luật-7). */
+  animation: kg-reveal var(--kg-dur-normal, 240ms) var(--kg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kg-reveal { animation: none !important; }
+}
+
+/* AI thinking sweep — gradient di chuyển ngang. */
+@keyframes kg-thinking-sweep {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.kg-thinking {
+  background: var(--kg-gradient-brand);
+  background-size: 200% 100%;
+  animation: kg-thinking-sweep 3s linear infinite;
+}
+
+/* Tactile press — scale nhẹ rồi bật lại, không bouncy quá. */
+@keyframes kg-press {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+.kg-press-feedback:active {
+  animation: kg-press var(--kg-dur-instant) var(--kg-ease-out);
+}
+
+/* Focus ring — accent-solid (topaz dark / moonsilver light). */
+.kg-focus-ring:focus-visible {
+  outline: 2px solid var(--kb-accent-solid, var(--kg-color-lunar-gold));
+  outline-offset: 2px;
+  transition: outline-offset var(--kg-dur-instant) var(--kg-ease-out);
+}

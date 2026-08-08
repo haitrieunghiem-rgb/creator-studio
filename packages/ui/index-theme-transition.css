@@ -1,0 +1,25 @@
+/* =========================================================
+   THEME TRANSITION — DESIGN.md §10.4
+   Smooth color crossfade khi toggle dark↔light (Ctrl+Shift+L).
+   Dùng --kg-dur-normal (240ms) + --kg-ease-out theo brand tokens
+   thay vì hardcode. SCOPED cho body + class `.kb-theme-surface`
+   thay vì universal `*` để tránh jank trên page >1000 nodes.
+   Element dùng --kb-bg/--kb-surface/--kb-text/--kb-border nên gắn
+   `kb-theme-surface` ở root container của view để được crossfade.
+   ========================================================= */
+body,
+.kb-theme-surface {
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--kg-dur-normal);
+  transition-timing-function: var(--kg-ease-out);
+}
+
+/* Reduce motion override — đã có block @media trên cho .kb-*; bổ sung
+   selector mới ở đây để cùng được rút duration. Trùng tên @media OK,
+   Chromium hợp nhất, không xung đột. */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .kb-theme-surface {
+    transition-duration: 0.01ms !important;
+  }
+}

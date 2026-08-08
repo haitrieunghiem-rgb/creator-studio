@@ -1,0 +1,22 @@
+.source-picker-scroll {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto !important;
+  scrollbar-color: var(--kb-border) transparent !important;
+}
+
+.source-picker-scroll::-webkit-scrollbar {
+  display: block !important;
+  width: 10px !important;
+}
+
+.source-picker-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.source-picker-scroll::-webkit-scrollbar-thumb {
+  background: var(--kb-border) !important;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box !important;
+}

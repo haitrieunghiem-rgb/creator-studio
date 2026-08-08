@@ -1,0 +1,160 @@
+/* KHÓA CHẶT TRÌNH DUYỆT - NHUỘM ĐEN VÙNG AN TOÀN */
+html,
+body {
+  font-family: var(--font-sans) !important;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  /* 🚨 KHÔNG DÙNG POSITION FIXED Ở ĐÂY NỮA */
+
+  background-color: #000000 !important;
+
+  touch-action: none;
+  overscroll-behavior-y: none;
+  /* Mặc định cho phép bôi chọn (cài đặt, nội dung dài). Nút / chrome dùng .select-none hoặc [role="button"] */
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"],
+[role="tab"],
+[role="menuitem"],
+[draggable="true"],
+.select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* WebContentsView overlays cần transparent background để chống flash đen
+   khi load (trước khi React mount set bg transparent trong useEffect) */
+html[data-mode="floating-menu"],
+html[data-mode="floating-menu"] body,
+html[data-mode="floating-menu"] #root,
+html[data-mode="right-note"],
+html[data-mode="right-note"] body,
+html[data-mode="right-note"] #root,
+html[data-mode="toast-overlay"],
+html[data-mode="toast-overlay"] body,
+html[data-mode="toast-overlay"] #root,
+html[data-mode="notepad"],
+html[data-mode="notepad"] body,
+html[data-mode="notepad"] #root,
+html[data-mode="weekly-schedule"],
+html[data-mode="weekly-schedule"] body,
+html[data-mode="weekly-schedule"] #root,
+html[data-mode="nav"],
+html[data-mode="nav"] body,
+html[data-mode="nav"] #root,
+html[data-mode="debug"],
+html[data-mode="debug"] body,
+html[data-mode="debug"] #root,
+html[data-mode="prompt-settings"],
+html[data-mode="prompt-settings"] body,
+html[data-mode="prompt-settings"] #root,
+html[data-mode="password-prompt"],
+html[data-mode="password-prompt"] body,
+html[data-mode="password-prompt"] #root,
+html[data-mode="permission-prompt"],
+html[data-mode="permission-prompt"] body,
+html[data-mode="permission-prompt"] #root,
+html[data-mode="quick-add"],
+html[data-mode="quick-add"] body,
+html[data-mode="quick-add"] #root,
+html[data-mode="workspace-selector"],
+html[data-mode="workspace-selector"] body,
+html[data-mode="workspace-selector"] #root {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+}
+
+/* Các class bổ trợ vùng an toàn */
+.safe-pb {
+  padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top) !important;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Cuộn đồng bộ theme — ẩn hoàn toàn. */
+.kb-theme-scroll {
+  scrollbar-width: none !important;
+}
+.kb-theme-scroll::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Scrollbar tuỳ chỉnh — ẩn hoàn toàn trên toàn bộ app. */
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+/* Native <select>, <input[type=date]> dropdown panel tôn trọng dark mode —
+   Chromium WebView render popup theo color-scheme. Mặc định dark cho Creator. */
+html {
+  color-scheme: dark;
+}
+
+/* White overlays/screens need native light cursors/carets for readability.
+   Keep global dark default for dark surfaces. */
+html[data-mode="notepad"],
+html[data-mode="workspace-selector"],
+html[data-mode="quick-add"] {
+  color-scheme: light;
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 25px rgba(74, 27, 58, 0.35), 0 0 50px rgba(74, 27, 58, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 35px rgba(74, 27, 58, 0.5), 0 0 70px rgba(74, 27, 58, 0.25);
+  }
+}
+
+/* Creator avatar — active state khi chat đang mở. Viền accent tĩnh mượt mà + glow nhẹ. */
+.creator-avatar-active {
+  position: relative;
+  border: 2px solid var(--kb-accent);
+  box-shadow: 0 0 0 1px var(--kb-surface), 0 0 12px var(--kb-accent-soft);
+}
+
+/* Giữ avatar sắc nét, không áp mood filter làm biến dạng pixel. */
+
+/* Hide portaled view titles (fixed top-0 left-0) when CommandCenter is open */
+body.command-center-open div[class*="fixed"][class*="top-0"]:not([class*="z-[999999]"]):not([class*="z-[9999999"]) {
+  display: none !important;
+}

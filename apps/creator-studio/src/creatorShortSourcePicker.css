@@ -1,0 +1,69 @@
+.creator-short-source-picker {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.creator-short-source-picker > legend {
+  float: left;
+  padding: 0;
+  color: var(--creator-text-muted);
+  font-size: var(--creator-type-meta);
+}
+
+.creator-short-source-picker > span {
+  justify-self: end;
+  margin-top: -20px;
+  color: var(--creator-text-faint);
+  font-size: var(--creator-type-meta);
+}
+
+.creator-short-source-picker__list {
+  display: grid;
+  max-height: 116px;
+  overflow-y: auto;
+  border: 1px solid var(--creator-line);
+  border-radius: 4px;
+  background: var(--creator-panel);
+}
+
+.creator-short-source-picker__list label {
+  display: grid;
+  min-width: 0;
+  min-height: 30px;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--creator-line);
+  color: var(--creator-text-muted);
+  cursor: pointer;
+}
+
+.creator-short-source-picker__list label:last-child { border-bottom: 0; }
+.creator-short-source-picker__list label.is-selected {
+  color: var(--creator-text);
+  background: var(--creator-selected);
+}
+
+.creator-short-source-picker__list input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--creator-accent);
+}
+
+.creator-short-source-picker__list label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creator-short-source-picker > p {
+  margin: 0;
+  color: var(--creator-text-muted);
+  font-size: var(--creator-type-meta);
+}

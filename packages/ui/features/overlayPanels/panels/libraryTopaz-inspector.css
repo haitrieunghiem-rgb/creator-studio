@@ -1,0 +1,338 @@
+/* ============================================================
+   INSPECTOR (panel phải) + nút dùng chung + Quicklook
+   ============================================================ */
+/* Nền = --bg (gương sidebar trái: nền trang + viền 1px) — surface-2 tạo khối xám
+   lệch với titlebar #000 phía trên (màu loang lổ quanh cột nút ghim, 12/06). */
+.creator-library .inspector {
+  width: var(--lib-insp-w);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  overflow: hidden;
+}
+.creator-library .inspector.empty .insp-empty {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  padding: 24px;
+}
+
+.creator-library .insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 12px;
+}
+.creator-library .insp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tc, var(--kb-accent));
+}
+.creator-library .ghost-btn.sm { width: 28px; height: 28px; }
+
+.creator-library .insp-preview {
+  position: relative;
+  margin: 0 14px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-3);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+}
+.creator-library .insp-preview:hover .insp-zoom { opacity: 1; }
+.creator-library .insp-zoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+
+.creator-library .insp-name {
+  margin: 12px 14px 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--fg1);
+  line-height: 1.35;
+  word-break: break-word;
+}
+.creator-library .insp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.creator-library .insp-meta {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 14px 12px;
+}
+.creator-library .insp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+.creator-library .insp-row span { color: var(--fg3); flex: none; }
+.creator-library .insp-row b {
+  color: var(--fg1);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}
+.creator-library .insp-foot {
+  padding: 12px 14px 16px;
+  border-top: 1px solid var(--border);
+}
+.creator-library .link-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+.creator-library .link-danger:hover { text-decoration: underline; }
+
+/* Buttons */
+.creator-library .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: background var(--dur-fast), transform var(--dur-fast);
+}
+.creator-library .btn:active { transform: scale(0.98); }
+.creator-library .btn-primary {
+  flex: 1;
+  background: var(--kb-accent);
+  color: var(--kb-accent-solid-fg);
+  box-shadow: var(--shadow-glow);
+}
+.creator-library .btn-primary:hover { background: var(--accent-hover); }
+.creator-library .btn-primary:disabled { opacity: 0.5; cursor: default; box-shadow: none; }
+.creator-library .btn-ghost {
+  background: var(--surface-3);
+  color: var(--fg1);
+  border: 1px solid var(--border);
+}
+.creator-library .btn-ghost:hover { background: var(--surface); border-color: var(--border-strong); }
+.creator-library .btn-ghost.icon-only { width: 28px; padding: 0; }
+
+/* Confirm dialog dùng portal body để không bị flex container đẩy xuống đáy. */
+.creator-library.lib-confirm-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  pointer-events: none;
+}
+.creator-library.lib-confirm-portal .lib-confirm-scrim {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--overlay) 88%, transparent);
+  pointer-events: auto;
+}
+.creator-library.lib-confirm-portal .lib-confirm-card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 380px);
+  padding: 18px 18px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg1);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}
+.creator-library.lib-confirm-portal .lib-confirm-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--fg1);
+}
+.creator-library.lib-confirm-portal .lib-confirm-message {
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--fg2);
+  margin-bottom: 16px;
+  word-break: break-word;
+}
+.creator-library.lib-confirm-portal .lib-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.creator-library.lib-confirm-portal .btn-danger {
+  background: var(--danger, #ef4444);
+  color: #fff;
+  border-color: transparent;
+}
+.creator-library.lib-confirm-portal .btn-danger:hover {
+  filter: brightness(1.06);
+}
+
+/* Quicklook */
+.creator-library .ql-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+/* Khung CỐ ĐỊNH kiểu macOS Quicklook — height đặt cứng (không chỉ max-height):
+   stage flex:1 mới có height xác định để media max-height:100% resolve được.
+   Trước đây height vô định → ảnh/video tràn natural size đè lên head/foot. */
+.creator-library .ql {
+  width: min(920px, 100%);
+  height: min(86vh, 900px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.creator-library .ql-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+/* Nút Đóng xem nhanh: hiện chữ + viền rõ (không phải icon mờ ở góc) → dễ thoát. */
+.creator-library .ql-close { flex: none; }
+.creator-library .ql-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Tên = nút bấm-để-đổi-tên (bút chì hiện khi hover) */
+.creator-library .ql-name-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  padding: 4px 8px;
+  margin: -4px -2px;
+  border-radius: var(--radius-md);
+  cursor: text;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.creator-library .ql-name-btn .ql-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.creator-library .ql-name-btn > svg { flex: none; opacity: 0; color: var(--fg3); transition: opacity 0.15s ease; }
+.creator-library .ql-name-btn:hover:not(:disabled) { background: var(--surface-2); }
+.creator-library .ql-name-btn:hover:not(:disabled) > svg { opacity: 1; }
+.creator-library .ql-name-btn:disabled { cursor: default; }
+/* Ô sửa tên inline + đuôi cố định */
+.creator-library .ql-rename {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.creator-library .ql-rename-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--menu-accent, var(--kb-accent));
+  background: var(--surface);
+  color: var(--fg1);
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+}
+.creator-library .ql-rename-ext {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg3);
+  font-family: var(--font-mono);
+}
+.creator-library .ql-stage {
+  flex: 1;
+  min-height: 0; /* cho phép flex co thật — min-height 240 cũ chặn co, media tràn */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--surface-2);
+  overflow: hidden; /* chốt chặn: media KHÔNG bao giờ đè head/foot */
+}
+.creator-library .ql-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+}
+/* Nút "Mở" trong xem nhanh = nút gọn (KHÔNG kéo dài như primary Inspector flex:1) */
+.creator-library .ql-foot .btn-primary {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 16px;
+  box-shadow: none;
+}
+.creator-library .ql-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--fg3);
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,83 @@
+﻿html:has(.media-studio-v3-root)[data-theme="dark"] .studio-sheet-content {
+  background-color: #000000 !important;
+  border-color: #1f1f1f !important;
+  opacity: 1 !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-sheet-content {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+  opacity: 1 !important;
+}
+
+html:has(.media-studio-v3-root) [data-radix-dialog-overlay] {
+  background-color: #000000 !important;
+  opacity: 0.9 !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] [data-radix-dialog-overlay] {
+  background-color: #000000 !important;
+  opacity: 0.75 !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="dark"] [data-radix-dialog-content],
+html:has(.media-studio-v3-root)[data-theme="dark"] .studio-dialog-content {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #1f1f1f !important;
+  opacity: 1 !important;
+}
+
+html:has(.media-studio-v3-root)[data-theme="light"] [data-radix-dialog-content],
+html:has(.media-studio-v3-root)[data-theme="light"] .studio-dialog-content {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #e5e7eb !important;
+  opacity: 1 !important;
+}
+
+
+/* Left rail — studio-v1.jsx 56px */
+.media-studio-v3-root .studio-left-rail {
+  flex: 0 0 var(--studio-rail-width, 56px);
+  width: var(--studio-rail-width, 56px);
+  max-width: var(--studio-rail-width, 56px);
+}
+
+.media-studio-v3-root .studio-left-rail-btn--active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 0 1px 1px 0;
+  background: var(--studio-rail-active);
+}
+
+.media-studio-v3-root .studio-left-rail-btn {
+  position: relative;
+}
+
+/* Preview — well tối + viền rõ giữa transport và canvas */
+.media-studio-v3-root .studio-preview-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--studio-canvas-well, #08070f);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 5%, transparent),
+    inset 0 -12px 32px -16px rgba(0, 0, 0, 0.65);
+}
+
+.media-studio-v3-root .studio-preview-stage-inner {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}

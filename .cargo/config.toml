@@ -1,0 +1,4 @@
+# Giữ Rust build cache có giới hạn trên máy single-user.
+# Target path vẫn do từng app sở hữu; chỉ tắt incremental state phình rất nhanh.
+[build]
+incremental = false

@@ -1,0 +1,158 @@
+.workspace-studio .studio-lumina-inspector-view {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  background: #252526;
+}
+
+.workspace-studio .studio-lumina-inspector-view__empty {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: #777a84;
+  font-size: var(--creator-type-body, 12px);
+}
+
+.workspace-studio .studio-lumina-inspector-view__empty > span {
+  color: #777a84;
+  font-size: 28px;
+}
+
+.workspace-studio .studio-lumina-inspector-view__selection {
+  display: flex;
+  min-height: 54px;
+  flex: 0 0 54px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--creator-line);
+  background: var(--creator-panel);
+}
+
+.workspace-studio .studio-lumina-inspector-view__selection > span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border-radius: 4px ;
+  background: var(--creator-accent);
+  color: #ffffff;
+  font-size: var(--creator-type-meta);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.workspace-studio .studio-lumina-inspector-view__selection > div {
+  min-width: 0;
+}
+
+.workspace-studio .studio-lumina-inspector-view__selection strong,
+.workspace-studio .studio-lumina-inspector-view__selection small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-studio .studio-lumina-inspector-view__selection strong {
+  color: #e9eaee;
+  font-size: var(--creator-type-body, 12px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.workspace-studio .studio-lumina-inspector-view__selection small {
+  color: var(--creator-text-faint);
+  font-size: var(--creator-type-meta);
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections details {
+  flex: none;
+  border: 0;
+  border-bottom: 1px solid var(--creator-line);
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections summary {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: #c9cbd2;
+  cursor: pointer;
+  list-style: none;
+  background: transparent;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections summary::-webkit-details-marker {
+  display: none;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections summary > span {
+  display: grid;
+  width: 18px;
+  place-items: center;
+  color: #8a8d96;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections summary svg {
+  width: 14px;
+  height: 14px;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections summary > strong {
+  flex: 1;
+  font-size: var(--creator-type-body);
+  font-weight: 600;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections summary > svg {
+  transition: transform .15s ease;
+}
+
+.workspace-studio .studio-lumina-inspector-view__sections details[open] summary > svg {
+  transform: rotate(180deg);
+}
+
+.workspace-studio .studio-lumina-inspector-view__section-body {
+  padding: 4px 12px 12px;
+  border-top: 1px solid var(--creator-line);
+}
+
+.workspace-studio .studio-lumina-inspector-view__section-body .studio-panel-header,
+.workspace-studio .studio-lumina-inspector-view__section-body .studio-asset-rail {
+  display: none;
+}
+
+.workspace-studio .studio-lumina-inspector-view__section-body [data-radix-scroll-area-viewport] {
+  max-height: none !important;
+}
+
+.workspace-studio [data-studio-layers-view] [data-selected="true"] {
+  border-color: var(--creator-accent-line);
+  background: var(--creator-accent-soft);
+}
+
+.workspace-studio [data-studio-layers-view] button:disabled {
+  opacity: .32;
+  cursor: not-allowed;
+}

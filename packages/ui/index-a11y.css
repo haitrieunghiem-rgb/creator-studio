@@ -1,0 +1,36 @@
+/* =========================================================
+   A11Y — focus ring mặc định cho buttons trong AI chat / overlays
+   để keyboard nav hiển thị rõ outline (Tab/Shift+Tab).
+   ========================================================= */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  /* Gold bỏ 27/05 → accent-solid */
+  outline: 2px solid var(--kb-accent-solid, var(--kg-color-lunar-gold));
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+/* Control compact dùng nền nhạt làm keyboard focus thay vì outline hình tròn. Lớp
+   background-image trong suốt giữ nguyên màu trạng thái thật của nút gửi/xóa. */
+button.kb-compact-focus:focus-visible {
+  outline: none;
+  outline-offset: 0;
+  background-image: linear-gradient(var(--kb-overlay-soft), var(--kb-overlay-soft));
+}
+
+/* Menu dùng nền làm focus indicator. Luôn tắt outline trước để trạng thái vừa focus
+   vừa hover không lộ một cạnh accent bị container cắt; khi không hover dùng nền trung tính. */
+button.kb-menu-neutral-focus:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+
+button.kb-menu-neutral-focus:focus-visible:not(:hover) {
+  background-color: var(--kb-overlay-soft);
+}
+
+/* Disable default outline để focus-visible style không trùng với mặc định */
+button:focus:not(:focus-visible) {
+  outline: none;
+}

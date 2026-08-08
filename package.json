@@ -1,0 +1,42 @@
+{
+  "name": "creator-studio",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "description": "Open-source Creator Studio monorepo.",
+  "license": "MIT",
+  "author": "Creator Studio contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haitrieunghiem-rgb/creator-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/haitrieunghiem-rgb/creator-studio/issues"
+  },
+  "homepage": "https://github.com/haitrieunghiem-rgb/creator-studio#readme",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @creator-studio/app dev",
+    "dev:app": "pnpm --filter @creator-studio/app dev:app",
+    "build": "pnpm --filter @creator-studio/app build",
+    "build:app": "pnpm --filter @creator-studio/app build:app",
+    "storage:guard": "node scripts/storage-hygiene-policy.mjs check",
+    "storage:clean": "node scripts/storage-hygiene-policy.mjs clean",
+    "rust:guard": "node scripts/rust-target-policy.mjs --scope creator-studio",
+    "typecheck": "pnpm --filter @creator-studio/app typecheck",
+    "test:native": "pnpm rust:guard && cargo test --locked --manifest-path apps/creator-studio/src-tauri/Cargo.toml --lib"
+  },
+  "pnpm": {
+    "overrides": {
+      "dompurify": "3.4.12",
+      "fast-uri": "3.1.5",
+      "js-yaml": "4.3.0",
+      "tar": "7.5.21",
+      "tmp": "0.2.7",
+      "uuid": "11.1.1",
+      "ws": "8.21.0"
+    }
+  }
+}

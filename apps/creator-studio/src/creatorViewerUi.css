@@ -1,0 +1,9 @@
+@import "tailwindcss" source(none);
+@import '@ui/index-font-theme.css';
+@import '@ui/index-brand-tokens.css';
+@import '@ui/index-tailwind-base.css';
+@import '@ui/index-a11y.css';
+
+@source "./CreatorFileViewer.tsx";
+@source "./CreatorFilePreview.tsx";
+@source "../../../packages/ui/components/MacWindowControlsBase.tsx";

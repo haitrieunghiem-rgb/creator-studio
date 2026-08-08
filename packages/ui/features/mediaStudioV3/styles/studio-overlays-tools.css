@@ -1,0 +1,72 @@
+﻿/* Copilot tools drawer — lớp chìm (header / body / menu / settings). */
+.media-studio-v3-root .studio-tools-drawer .studio-sunken-header {
+  background: var(--studio-panel-header, var(--secondary));
+}
+
+.media-studio-v3-root .studio-tools-drawer .studio-sunken-body {
+  background: var(--background);
+}
+
+.media-studio-v3-root .studio-settings-panel .studio-panel-toolbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.media-studio-v3-root .studio-settings-panel [data-slot="tabs-list"] {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.media-studio-v3-root .studio-settings-panel [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--background);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+.media-studio-v3-root .studio-settings-select {
+  min-width: 5.5rem;
+  border-radius: 6px;
+  font-size: var(--text-kb-xs);
+}
+
+.media-studio-v3-root .studio-aspect-row {
+  background: var(--secondary);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.media-studio-v3-root .studio-aspect-row--selected {
+  background: color-mix(in srgb, var(--primary) 12%, var(--secondary));
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  color: var(--foreground);
+}
+
+.media-studio-v3-root .studio-aspect-row--idle {
+  opacity: 0.88;
+}
+
+.media-studio-v3-root .studio-aspect-row--idle:hover {
+  background: var(--accent);
+  border-color: var(--border);
+  opacity: 1;
+}
+
+.media-studio-v3-root .studio-tools-grid-menu {
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.media-studio-v3-root .studio-tools-grid-menu [role="menuitem"] {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.media-studio-v3-root .studio-tools-grid-menu [role="menuitem"]:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: var(--primary-muted);
+  color: var(--foreground);
+}

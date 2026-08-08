@@ -1,0 +1,190 @@
+.workspace-studio .studio-preview-stage {
+  padding: 4px 12px 10px;
+  background: #0c0d10;
+}
+
+.workspace-studio .studio-preview-stage-inner {
+  overflow: visible;
+}
+
+.workspace-studio .studio-lumina-preview-badges {
+  position: absolute;
+  z-index: 25;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  pointer-events: none;
+}
+
+.workspace-studio .studio-lumina-preview-badges span {
+  height: 21px;
+  padding: 3px 8px;
+  border-radius: 4px ;
+  background: rgb(0 0 0 / 50%);
+  color: #e9eaee;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.workspace-studio .studio-lumina-preview-transport {
+  display: flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 5px 52% 0 18px;
+  background: #0c0d10;
+}
+
+.workspace-studio .studio-lumina-preview-transport__timecode {
+  min-width: 82px;
+  color: var(--creator-accent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: .5px;
+}
+
+.workspace-studio .studio-lumina-preview-transport__buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workspace-studio .studio-lumina-preview-transport__buttons > button,
+.workspace-studio .studio-lumina-preview-transport__volume > button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px ;
+  background: transparent;
+  color: #a9acb4;
+  cursor: pointer;
+}
+
+.workspace-studio .studio-lumina-preview-transport__buttons > button:hover:not(:disabled),
+.workspace-studio .studio-lumina-preview-transport__volume > button:hover {
+  background: rgb(255 255 255 / 7%);
+  color: #fff;
+}
+
+.workspace-studio .studio-lumina-preview-transport__buttons > button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.workspace-studio .studio-lumina-preview-transport__buttons svg,
+.workspace-studio .studio-lumina-preview-transport__volume svg {
+  width: 15px;
+  height: 15px;
+}
+
+.workspace-studio .studio-lumina-preview-transport__buttons > .studio-lumina-preview-transport__play {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--creator-control);
+  color: #ffffff;
+}
+
+.workspace-studio .studio-lumina-preview-transport__buttons > .studio-lumina-preview-transport__play:hover:not(:disabled) {
+  background: var(--creator-hover);
+}
+
+.workspace-studio .studio-lumina-preview-transport__nudge {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.workspace-studio .studio-lumina-preview-transport__nudge b {
+  position: absolute;
+  color: currentColor;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.workspace-studio .studio-lumina-preview-transport__volume {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #6d7079;
+}
+
+.workspace-studio .studio-lumina-preview-transport__volume > button {
+  width: 20px;
+  color: inherit;
+}
+
+.workspace-studio .studio-lumina-preview-transport__meter {
+  display: flex;
+  width: 10px;
+  height: 14px;
+  align-items: end;
+  gap: 1px;
+}
+
+.workspace-studio .studio-lumina-preview-transport__meter i {
+  width: 2px;
+  height: 35%;
+  border-radius: 4px ;
+  background: var(--creator-accent);
+}
+
+.workspace-studio .studio-lumina-preview-transport__volume[data-playing="true"]
+  .studio-lumina-preview-transport__meter i {
+  animation: creator-lumina-audio-meter .7s ease-in-out infinite alternate;
+}
+
+.workspace-studio .studio-lumina-preview-transport__volume[data-playing="true"]
+  .studio-lumina-preview-transport__meter i:nth-child(2) { animation-delay: -.42s; }
+.workspace-studio .studio-lumina-preview-transport__volume[data-playing="true"]
+  .studio-lumina-preview-transport__meter i:nth-child(3) { animation-delay: -.2s; }
+
+@keyframes creator-lumina-audio-meter {
+  from { height: 30%; opacity: .55; }
+  to { height: 100%; opacity: 1; }
+}
+
+.workspace-studio .studio-lumina-preview-transport__volume input {
+  width: 54px;
+  height: 4px;
+  appearance: none;
+  border-radius: 4px ;
+  outline: none;
+  background: #252526;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-studio .studio-lumina-preview-transport__meter i { animation: none !important; }
+}
+
+.workspace-studio .studio-lumina-preview-transport__volume input::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #c9cbd2;
+}
+
+@media (max-width: 1050px) {
+  .workspace-studio .studio-lumina-preview-transport {
+    gap: 8px;
+    padding-right: 50%;
+  }
+
+  .workspace-studio .studio-lumina-preview-transport__volume {
+    display: none;
+  }
+}

@@ -1,0 +1,106 @@
+/* DS semantic typography classes — apply trực tiếp lên element.
+   Spec: creator-design-system/project/colors_and_type.css §4. */
+.kb-display-hero {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-4xl);
+  line-height: 1.1;
+  letter-spacing: var(--kb-tracking-hero);
+  font-weight: var(--kb-weight-extrabold);
+  color: var(--kb-text-strong);
+}
+.kb-h1 {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-3xl);
+  line-height: 1.18;
+  font-weight: var(--kb-weight-bold);
+  letter-spacing: var(--kb-tracking-hero);
+  color: var(--kb-text-strong);
+}
+.kb-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-2xl);
+  line-height: 1.28;
+  font-weight: var(--kb-weight-bold);
+  letter-spacing: var(--kb-tracking-display);
+  color: var(--kb-text-strong);
+}
+.kb-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-xl);
+  line-height: 1.35;
+  font-weight: var(--kb-weight-semibold);
+  color: var(--kb-text);
+}
+.kb-subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-lg);
+  line-height: 1.45;
+  font-weight: var(--kb-weight-medium);
+  color: var(--kb-text-dim);
+}
+.kb-body {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-base);
+  line-height: 1.5;
+  font-weight: var(--kb-weight-regular);
+  color: var(--kb-text);
+}
+.kb-body-md {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-md);
+  line-height: 1.5;
+  font-weight: var(--kb-weight-medium);
+  color: var(--kb-text);
+}
+.kb-caption {
+  font-family: var(--font-sans);
+  font-size: var(--kb-text-xs);
+  line-height: 1.4;
+  font-weight: var(--kb-weight-regular);
+  color: var(--kb-text-muted);
+}
+.kb-meta {
+  font-family: var(--font-mono);
+  font-size: var(--kb-text-xs);
+  line-height: 1.4;
+  color: var(--kb-text-muted);
+}
+.kb-text-gradient {
+  background: linear-gradient(90deg, #3A1330 0%, #4A1B3A 40%, #9D4078 65%, #D98FBE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: var(--kb-weight-extrabold);
+}
+
+/* Hierarchy class shortcuts — apply theo loại text:
+   - kb-text-prompt: prompt editor (mono, dễ scan ký tự đặc biệt)
+   - kb-text-diary:  nhật ký, diary entry, memory display (sans dễ đọc dài)
+   - kb-text-ui:     button/label/menu hệ thống (sans default) */
+.kb-text-prompt {
+  font-family: var(--font-mono);
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+/* App.css declare `input, textarea, select { font-family: inherit !important;
+   font-size: 1rem !important }` để chống iOS Safari auto-zoom (focus input
+   font-size < 1rem → zoom). Trên desktop không cần guard đó nhưng rule global
+   khiến `font-mono` + `text-kb-xs` của Tailwind mất tác dụng trên textarea/input
+   prompt → user thấy sans 1rem thay vì mono 0.75rem như Notebook view.
+   Selector class+type (specificity 0,1,1) + `!important` thắng global guard
+   (specificity 0,0,1 + !important). KHÔNG đụng rule guard gốc → iOS prompt
+   editing vẫn được bảo vệ zoom. */
+input.font-mono,
+textarea.font-mono {
+  font-family: var(--font-mono) !important;
+  font-size: var(--text-kb-xs, var(--kg-font-size-xs)) !important;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+.kb-text-diary {
+  font-family: var(--font-sans);
+  font-size: var(--kg-font-size-sm);
+  line-height: 1.6;
+}
+.kb-text-ui {
+  font-family: var(--font-sans);
+}
